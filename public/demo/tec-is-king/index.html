@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tec is King · Live demo by Alicorn Infotech</title>
+<title>Tec is King · Interactive demo by Alicorn Infotech</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@ button.gh{background:#fff;color:var(--ink);border:1px solid var(--line)}
 button.sm{min-height:32px;padding:0 10px;font-size:13px}
 button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
 button:disabled{opacity:.4;cursor:default}
-.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
+.app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100%}
 nav{background:var(--ink);color:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
 .logo{display:flex;gap:10px;align-items:center;padding:0 6px 16px}
 .logo i{width:34px;height:34px;border-radius:9px;background:var(--or);display:grid;place-items:center;font:800 18px "Inter Tight";color:var(--ink);font-style:normal}
@@ -177,7 +177,7 @@ tr.click:hover td{background:#faf8f5}
 .chart .hist{stroke-dasharray:100}
 .chart.draw .hist{animation:draw 1.4s ease both}
 .chart.draw .fcst{animation:fadein .5s 1.3s both}
-.toasts{position:fixed;left:252px;bottom:20px;display:grid;gap:8px;z-index:40;width:min(320px,calc(100% - 24px));pointer-events:none}
+.toasts{position:fixed;left:272px;bottom:20px;display:grid;gap:8px;z-index:40;width:min(320px,calc(100% - 24px));pointer-events:none}
 .toast{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 12px;font-size:13px;box-shadow:0 8px 20px rgba(16,24,43,.1);animation:popin .3s ease both;transition:opacity .4s}
 .spot{scroll-margin-top:90px}
 #tvEl,#fridgeEl{scroll-margin-top:72px}
@@ -209,6 +209,69 @@ tr.click:hover td{background:#faf8f5}
 .ptabs{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line);font-size:11.5px;text-align:center;color:var(--soft);padding:8px 0 14px}
 .ptabs b{color:var(--or2)}
 .done{background:#e7f4ec;color:var(--ok);border-radius:16px;padding:16px;text-align:center;font-weight:600}
+.nr{margin-left:auto;display:flex;gap:4px;align-items:center}
+.bdg{font:700 10px/1.5 Inter,system-ui,sans-serif;letter-spacing:.03em;border-radius:6px;padding:1px 6px;white-space:nowrap;font-style:normal;display:inline-block;vertical-align:middle}
+nav .b-pilot{background:#1d4f37;color:#bff0d3}
+nav .b-opt{background:#5a3412;color:#ffd2b8}
+nav .b-after{background:transparent;color:#9aa3b8;border:1px solid #3c4864}
+.b-pilot{background:#e7f4ec;color:var(--ok)}
+.b-opt{background:#fff1e8;color:var(--or2)}
+.b-after{background:#eef0f4;color:var(--soft)}
+.switch .b-after{background:var(--ink3);color:#c8ccd5}
+.tenant .ex{display:block;font-size:11.5px;color:#9aa3b8;margin-top:2px;line-height:1.35}
+.kpi .bdg{margin-left:4px}
+.kpis.k2 .kpi{padding:12px 16px}
+.kpis.k2 .kpi b{font-size:20px}
+.reqs{list-style:none;margin:0;padding:0;display:grid}
+.reqs li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);font-size:13.5px;cursor:pointer;border-radius:6px}
+.reqs li:hover{background:#faf8f5}
+.reqs li:last-child{border-bottom:0}
+.banner{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:4px solid var(--c,#9aa3b8);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--soft)}
+.banner b{color:var(--ink)}.banner>.bdg{margin-top:3px;flex:none}
+.shead{background:#fff;padding:36px 16px 12px;margin-top:-26px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.shead b{font:800 17px "Inter Tight";display:block;line-height:1.2}
+.shead span{font-size:12px;color:var(--soft)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.lang button{min-height:30px;padding:0 9px;border-radius:0;background:#fff;color:var(--soft);font-size:12.5px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sbody{padding:12px;display:grid;gap:10px;flex:1;align-content:start}
+.ssearch{width:100%;min-height:42px;border-radius:12px;border:1px solid var(--line);padding:0 12px;font-size:16px;background:#fff}
+.slabel{font:700 11.5px Inter,system-ui,sans-serif;color:var(--soft);letter-spacing:.06em;margin:4px 2px 0}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center}
+.item .th{height:44px;display:flex;justify-content:center}
+.item .th svg{height:100%;width:auto}
+.item p{margin:0;font-size:14px;font-weight:600;line-height:1.25}
+.item p small{display:block;font-weight:500;color:var(--soft);font-size:12px}
+.st-ok,.st-low{font-size:12.5px;font-weight:700;white-space:nowrap;display:flex;gap:5px;align-items:center}
+.st-ok{color:var(--ok)}.st-low{color:#b25b00}
+.st-ok:before,.st-low:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.item button{min-height:36px;font-size:13px;padding:0 10px;border-radius:10px}
+.item .nf{grid-column:1/-1;display:grid;gap:6px;border-top:1px dashed var(--line);padding-top:8px}
+.item .nf div{display:flex;gap:6px}
+.item .nf input{flex:1;min-height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:15px}
+.item .sub{font-size:12px;color:var(--ok);font-weight:600;text-align:right;max-width:110px;line-height:1.3}
+.item.flash{animation:flash 2.4s ease}
+.askbox{background:#fff;border:1.5px dashed #cfc9bf;border-radius:14px;padding:12px;display:grid;gap:8px}
+.askbox b{font:700 15px "Inter Tight"}
+.askbox p{margin:0;font-size:13px;color:var(--soft)}
+.askbox div{display:flex;gap:6px}
+.askbox input{flex:1;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:15px}
+.thanks{font-size:13px;color:var(--ok);font-weight:600}
+.optin{font-size:11.5px;color:var(--soft);text-align:center;margin:2px 0 0}
+.qr{display:flex;gap:14px;align-items:center}
+.qr svg{width:92px;height:92px;flex:none;background:#fff;border-radius:6px}
+.steps3{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:13.5px}
+.steps3 li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
+.steps3 li i{width:22px;height:22px;border-radius:50%;background:var(--or);color:var(--ink);font:800 12px/22px Inter,system-ui,sans-serif;text-align:center;font-style:normal}
+.mail{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.mail .mh{background:var(--bg);padding:10px 12px;font-size:12.5px;color:var(--soft);display:grid;gap:2px}
+.mail .mh b{color:var(--ink);font-size:14px}
+.mail .mb{padding:14px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.mail .mb svg{height:64px;width:auto}
+.mail .mb p{margin:0}
+.mail .go{display:inline-block;margin-top:8px;background:var(--or);color:var(--ink);font-weight:700;border-radius:8px;padding:6px 12px;font-size:13px}
+.sent{font-size:12.5px;color:var(--ok);font-weight:600;margin:8px 0 0}
+.tryrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 @media(max-width:1100px){.staffwrap{grid-template-columns:minmax(0,360px) minmax(0,1fr)}.staffwrap .why{grid-column:1/-1}}
 @media(max-width:700px){.staffwrap{grid-template-columns:minmax(0,1fr)}.staffwrap .fridge{max-width:360px}}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.stage{grid-template-columns:minmax(0,1fr)}.stage .fridge{max-width:340px}}
@@ -221,10 +284,10 @@ tr.click:hover td{background:#faf8f5}
 <div class="app">
 <nav aria-label="Sections">
 <div class="logo"><i>K</i><div><b>Tec is King</b><small>Retail operating system</small></div></div>
-<div class="tenant">Tenant<b>KAAZ · 6 stores</b></div>
+<div class="tenant">Tenant<b>KAAZ · 6 stores</b><span class="ex">6 example stores; the pilot covers all 25</span></div>
 <div id="navbtns"></div>
 <div class="sp"></div>
-<div class="tag">Concept demo by Alicorn Infotech. Stores, brands and money are example data.</div>
+<div class="tag">Interactive demo by Alicorn Infotech. Stores, brands and money are example data.</div>
 </nav>
 <main>
 <div class="top"><h1 id="vtitle">Overview</h1>
@@ -233,7 +296,7 @@ tr.click:hover td{background:#faf8f5}
 <div class="view" id="view"></div>
 </main>
 </div>
-<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wtitle"><div class="wcard"><div class="lg">K</div><h2 id="wtitle">Tec is King, built for KAAZ</h2><p>A working concept of the MVP in our proposal: six example stores, live fridges, in-store screens that pause ads when a product sells out, a staff app, and Kaci, your AI assistant.</p><div class="btnrow"><button class="or" id="wtour">▶ Play the 60-second tour</button><button class="gh" id="wexp">Explore on my own</button></div><p class="fine">Concept demo by Alicorn Infotech. All stores, brands and money are example data.</p></div></div>
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wtitle"><div class="wcard"><div class="lg">K</div><h2 id="wtitle">Tec is King, built for KAAZ</h2><p>A working concept of the pilot in our proposal: six example stores (the pilot covers all 25), live fridges, a staff app, a shopper page opened by QR code, and Kaci, your AI restock assistant. Optional: in-store screens that pause ads when a product sells out.</p><div class="btnrow"><button class="or" id="wtour">▶ Play the 60-second tour</button><button class="gh" id="wexp">Explore on my own</button></div><p class="fine">Interactive demo by Alicorn Infotech. All stores, brands and money are example data. Badges in the sidebar show what is in the pilot.</p></div></div>
 <div class="tour" id="tour" role="dialog" aria-live="polite" aria-label="Guided tour"><button class="tx" id="texit" aria-label="Exit tour">✕</button><div class="bar"><i id="tbar"></i></div><div class="st" id="tstep"></div><h4 id="th"></h4><p id="tp"></p><div class="tt"><i id="ttime"></i></div><div class="btnrow" id="tctl"></div></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
@@ -249,8 +312,13 @@ const SKUS=[
  {id:'water',name:'Duinwater',short:'Duin',color:'#2a7de1',dark:'#174f96',shape:'bottle',line:'Still water from the dunes.',sub:'Grab one on your way out'},
  {id:'kof',name:'Koud Koffie',short:'Koffie',color:'#8a5532',dark:'#4f2f1b',shape:'can',line:'Your iced coffee fix.',sub:'Cold brew, in stock now'}];
 const STORES=[['Amsterdam Centraal',1.3],['Amsterdam Zuid',.9],['Rotterdam Blaak',1],['Utrecht Neude',1.1],['Den Haag HS',.8],['Eindhoven Station',.7]];
-const ICON={overview:'<path d="M3 13h7V3H3zm11 8h7V11h-7zM3 21h7v-6H3zm11-10h7V3h-7z"/>',store:'<path d="M4 4h16v4H4zm1 4h14v12H5zm4 4h6v8H9z"/>',media:'<path d="M3 5h18v12H3zm6 16h6m-3-4v4"/>',kaci:'<path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/>',ledger:'<path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/>',staff:'<path d="M7 2h10v20H7zM11 18h2"/>',supplier:'<path d="M12 12a4 4 0 100-8 4 4 0 000 8zm-8 9a8 8 0 0116 0"/>'};
-const VIEWS=[['overview','Overview'],['store','Store'],['media','Retail media'],['kaci','Kaci'],['staff','Staff app'],['ledger','Ledger'],['supplier','Supplier view']];
+const ICON={overview:'<path d="M3 13h7V3H3zm11 8h7V11h-7zM3 21h7v-6H3zm11-10h7V3h-7z"/>',store:'<path d="M4 4h16v4H4zm1 4h14v12H5zm4 4h6v8H9z"/>',media:'<path d="M3 5h18v12H3zm6 16h6m-3-4v4"/>',kaci:'<path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/>',ledger:'<path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/>',staff:'<path d="M7 2h10v20H7zM11 18h2"/>',supplier:'<path d="M12 12a4 4 0 100-8 4 4 0 000 8zm-8 9a8 8 0 0116 0"/>',shopper:'<path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h3v3h-3zm4 4h3v3h-3zm-4 3h3m3-7h1"/>'};
+const VIEWS=[['overview','Overview','pilot'],['store','Store','pilot'],['staff','Staff app','pilot'],['kaci','Kaci','pilot'],['shopper','Shopper','pilot'],['media','Retail media','opt'],['ledger','Ledger','after'],['supplier','Supplier view','after']];
+const BDG={pilot:'Pilot',opt:'Optional',after:'After pilot'};
+const bdg=(k,extra)=>`<i class="bdg b-${k}${extra?' '+extra:''}">${BDG[k]}</i>`;
+const SIZE={volt:['250 ml can','blik 250 ml'],cola:['330 ml can','blik 330 ml'],water:['500 ml bottle','fles 500 ml'],kof:['250 ml can','blik 250 ml']};
+const L={en:{store:'KAAZ',search:'Search this store…',now:'IN THIS STORE NOW',ok:'In stock',low:n=>'Only '+n+' left',notify:'Notify me',email:'Your email',confirm:'Email me',subd:"✓ We'll email you when it's back",cant:"Can't find it?",cantp:"Tell us what you'd like this store to stock.",ph:'e.g. oat milk',ask:'Ask for it',thanks:"Thanks! This store has your request.",optin:'Opt-in only. We email you about this product, nothing else.',none:'Nothing matches. Ask for it below.',back:'is back in stock at',hi:'Good news: it\'s back in the fridge at',onetime:'You asked us to tell you. This is a one-time email.',see:'See live stock'},
+ nl:{store:'KAAZ',search:'Zoek in deze winkel…',now:'NU IN DEZE WINKEL',ok:'Op voorraad',low:n=>'Nog maar '+n,notify:'Laat het me weten',email:'Je e-mail',confirm:'Mail me',subd:'✓ We mailen je zodra het er is',cant:'Kun je het niet vinden?',cantp:'Vertel ons wat deze winkel moet verkopen.',ph:'bijv. havermelk',ask:'Vraag erom',thanks:'Bedankt! Deze winkel heeft je verzoek.',optin:'Alleen met jouw toestemming. We mailen je alleen over dit product.',none:'Niets gevonden. Vraag het hieronder.',back:'is weer op voorraad bij',hi:'Goed nieuws: het staat weer in de koeling bij',onetime:'Je vroeg ons het te laten weten. Dit is een eenmalige e-mail.',see:'Bekijk de voorraad'}};
 
 let rng;
 const seed=s=>{rng=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
@@ -272,13 +340,22 @@ function fresh(){
   camps:[{id:'C-201',sku:'volt',stores:[0,1,2,3,4,5],hrs:Array(6).fill(168),paid:300,deliv:0,cred:0,pdv:0,pcr:0},
          {id:'C-202',sku:'cola',stores:[0,2,3,5],hrs:Array(4).fill(168),paid:200,deliv:0,cred:0,pdv:0,pcr:0}],
   jrnl:[],feed:[],chat:[{k:1,m:'Hoi! I watch stock, screens and money across all 6 KAAZ stores. Ask me anything below.'}],
-  form:{sku:'kof',weeks:2,stores:[0,1,2,3,4,5]},seq:1042,prevented:0,hold:0,tasks:[]};
+  form:{sku:'kof',weeks:2,stores:[0,1,2,3,4,5]},seq:1042,prevented:6,tasksDone:23,hold:0,tasks:[],
+  req:st.map(()=>({volt:{wk:0,told:0,wait:0},cola:{wk:0,told:0,wait:0},water:{wk:0,told:0,wait:0},kof:{wk:0,told:0,wait:0}})),
+  asks:[{s:0,name:'Oat milk 1 L',n:7},{s:3,name:'Protein bar',n:4},{s:4,name:'Sparkling water',n:3}],
+  subd:{},mails:[],lang:'en',nform:null,mail:'sanne@example.nl',askText:'',askDone:null,shopQ:''};
 }
+const setReq=(si,id,wk,told,wait)=>Object.assign(S.req[si][id],{wk,told,wait});
+const shopperReqs=()=>S.req.reduce((a,r)=>a+Object.values(r).reduce((x,v)=>x+v.wk,0),0)+S.asks.reduce((a,q)=>a+q.n,0);
+function backCheck(si,quiet){const s=S.stores[si];SKUS.forEach(k=>{const r=S.req[si][k.id];if(s.stock[k.id]>0&&r.wait>0){const n=r.wait;r.told+=n;r.wait=0;S.mails.unshift({t:S.t,s:si,id:k.id,n,fresh:true});S.mails.length=Math.min(S.mails.length,8);if(S.subd[si])delete S.subd[si][k.id];S.shopFx={s:si,id:k.id};
+ log('Back in stock: '+k.name+' at '+s.n+'. Email sent to '+n+' shopper'+(n>1?'s':'')+' who asked');if(!quiet)toast('"Back in stock" email sent to '+n+' shoppers · '+k.short+', '+s.n,'#16794a')}})}
 function init(){
  S=fresh();
  S.camps.forEach(c=>post('Brand payment received: '+sku(c.sku).name+' '+c.id,[['Stripe balance',c.paid,0],['Brand prepayments',0,c.paid]]));
  for(let i=0;i<30;i++)step(true);
- S.feed=[];log('2 campaigns live on 6 screens. Kaci is watching 24 products');S.stores.forEach((x,si)=>liveCamps(si).forEach(c=>{if(x.stock[c.sku]===0)log(sku(c.sku).name+' sold out at '+x.n+'. Screen switched to '+(x.showing?sku(x.showing).short:'house content')+', brand not charged')}));think();S.sugs.forEach(g=>log('Kaci recommends a restock for '+S.stores[g.s].n));
+ {const u=S.stores[3];u.stock.kof=0;u.hist.kof=u.hist.kof.map((v,i)=>i<14?Math.max(0,9-Math.floor(i/1.6)):0);u.sales.kof=u.sales.kof.map((v,i)=>i<7?1:0)}
+ setReq(3,'kof',12,0,12);setReq(1,'water',4,4,0);setReq(2,'volt',3,3,0);setReq(5,'cola',2,2,0);
+ S.feed=[];log('2 campaigns live on 6 screens. Kaci is watching 24 products');log('Koud Koffie is sold out at Utrecht Neude. 12 shoppers asked to be told when it\'s back');S.stores.forEach((x,si)=>liveCamps(si).forEach(c=>{if(x.stock[c.sku]===0)log(sku(c.sku).name+' sold out at '+x.n+'. Screen switched to '+(x.showing?sku(x.showing).short:'house content')+', brand not charged')}));think();S.sugs.forEach(g=>log('Kaci recommends a restock for '+S.stores[g.s].n));
 }
 function step(silent){
  S.t++;const h=(8+S.t)%24;const ev=[];
@@ -295,6 +372,7 @@ function step(silent){
   live.forEach(c=>{const j=c.stores.indexOf(si);c.hrs[j]--;if(s.stock[c.sku]>0){c.deliv+=RATE;c.pdv+=RATE}else{c.cred+=RATE;c.pcr+=RATE}});
   if(!silent&&prev&&s.stock[prev]===0)log(s.n+' screen: '+sku(prev).short+' ad paused, out of stock. Now showing '+(s.showing?sku(s.showing).short:'house content'));
  });
+ if(!silent)S.stores.forEach((s,si)=>SKUS.forEach(k=>{if(s.stock[k.id]===0&&rng()<.12){const r=S.req[si][k.id];r.wk++;r.wait++;log('A shopper at '+s.n+' tapped "Notify me" on '+k.name+' ('+r.wait+' waiting)')}}));
  if(S.t%6===0)S.camps.forEach(flush);
  if(!silent&&!T.on&&S.speed===1&&ev.length)toast(...ev[Math.floor(rng()*ev.length)]);
  S.orders.forEach(o=>{o.eta--;if(o.eta<=0)arrive(o)});S.tasks.forEach(k=>{k.age++;if(k.age>=6)complete(k,true)});S.tasks=S.tasks.filter(k=>!k.gone);
@@ -303,7 +381,8 @@ function step(silent){
 }
 function toast(m,c){const box=$('toasts');const d=document.createElement('div');d.className='toast';d.style.setProperty('--c',c||'#ff6a13');d.textContent=m;box.appendChild(d);while(box.children.length>3)box.firstChild.remove();setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),450)},2600)}
 function arrive(o){S.tasks.push({s:o.s,q:o.q,id:o.id,age:0});o.eta=0;log(o.id+' arrived at '+S.stores[o.s].n+'. Task sent to the store team')}
-function complete(k,auto){const s=S.stores[k.s];let z=false;Object.entries(k.q).forEach(([id,q])=>{if(s.stock[id]===0)z=true;else S.prevented++;s.stock[id]=Math.min(CAP,s.stock[id]+q);s.hist[id][s.hist[id].length-1]=s.stock[id]});k.gone=true;S.tasks=S.tasks.filter(x=>!x.gone);refreshScreen(s);if(s.stock[s.showing]===undefined)refreshScreen(s);const live=liveCamps(k.s).filter(c=>s.stock[c.sku]>0);if(z&&live.length)s.showing=live[0].sku;log((auto?'Store team':'You (staff app)')+' put away '+k.id+' at '+s.n+(z?'. Fridge full, paused ad back on':''))}
+function complete(k,auto){const s=S.stores[k.s];let z=false;Object.entries(k.q).forEach(([id,q])=>{if(s.stock[id]===0)z=true;else S.prevented++;s.stock[id]=Math.min(CAP,s.stock[id]+q);s.hist[id][s.hist[id].length-1]=s.stock[id]});k.gone=true;S.tasksDone++;S.tasks=S.tasks.filter(x=>!x.gone);refreshScreen(s);const live=liveCamps(k.s).filter(c=>s.stock[c.sku]>0);if(z&&live.length)s.showing=live[0].sku;log((auto?'Store team':'You (staff app)')+' put away '+k.id+' at '+s.n+(z?'. Fridge full again':''));backCheck(k.s,T.on)}
+function restockItem(si,id,by){const s=S.stores[si];s.stock[id]=CAP;s.hist[id][s.hist[id].length-1]=CAP;S.tasksDone++;S.sugs=S.sugs.filter(g=>!(g.s===si&&Object.keys(g.q).every(x=>x===id)));log((by||'Store team')+' refilled '+sku(id).name+' at '+s.n);refreshScreen(s);backCheck(si,T.on)}
 function flush(c){const k=sku(c.sku).name;
  if(c.pdv>0)post('Ad time delivered: '+k+' '+c.id,[['Brand prepayments',c.pdv,0],['Platform revenue (20%)',0,c.pdv*.2],['Agency payable (80%)',0,c.pdv*.8]]);
  if(c.pcr>0)post('Paused hours credited back: '+k+' '+c.id,[['Brand prepayments',c.pcr,0],['Brand credits',0,c.pcr]]);
@@ -336,7 +415,7 @@ function screen(s){const si=S.stores.indexOf(s),k=s.showing&&sku(s.showing),fres
  const inner=k?`<div class="ad${fresh?' swapin':''}" style="background:linear-gradient(120deg,${k.color},${k.dark})"><span class="spon">Sponsored · in stock here</span><div><h2>${k.line}</h2><p>${k.name} · ${k.sub}</p></div><div class="pk">${pack(k)}</div></div>`
   :`<div class="hcont${fresh?' swapin':''}"><div><b>KAAZ · fresh every day</b>House content: no paid ad is in stock here right now.</div></div>`;
  const nb=paused.length&&!s.lastBanner;s.lastBanner=!!paused.length;const sw=paused.length?`<div class="swap${nb?' new':''}">${paused.map(c=>sku(c.sku).short).join(' and ')} ad paused: sold out in this store. The brand is not charged.</div>`:'';
- return `<div class="tv" id="tvEl"><div class="scr">${inner}${sw}</div><div class="meta"><span>In-store screen · ${s.n}</span><span>${k?'Now playing: '+k.name:'House content'}</span></div></div>`}
+ return `<div class="tv" id="tvEl"><div class="scr">${inner}${sw}</div><div class="meta"><span>In-store screen · ${s.n} ${bdg('opt')}</span><span>${k?'Now playing: '+k.name:'House content'}</span></div></div>`}
 function chart(s,id){const k=sku(id),h=s.hist[id],W=600,H=150,n=h.length,ro=runout(s,id);
  const x=i=>i/(n+12)*W,y=v=>H-10-(v/CAP)*(H-24);
  const end=Math.min(n-1+ro,n+11),ey=ro<=12?y(0):y(Math.max(0,s.stock[id]-rate(s,id)*12));
@@ -351,21 +430,25 @@ const tot=()=>S.camps.reduce((a,c)=>({p:a.p+c.paid,d:a.d+c.deliv,c:a.c+c.cred}),
 /* views */
 const V={};
 V.overview=()=>{const t=tot(),playing=S.stores.filter(s=>s.showing).length,sold=S.stores.reduce((a,s)=>a+Object.values(s.sold).reduce((x,y)=>x+y,0),0);
- return `<div class="kpis"><div class="kpi hot"><b>${eur(t.c)}</b><span>Ad money protected: not charged while out of stock</span></div><div class="kpi"><b>${playing} / 6</b><span>Screens running paid ads</span></div><div class="kpi"><b>${S.prevented}</b><span>Stock-outs prevented by Kaci orders</span></div><div class="kpi"><b>${sold}</b><span>Items sold this week</span></div></div>
- <div class="g2"><div class="card" id="netEl"><h3>Store network <small>Click a store to open it</small></h3><div class="scroll"><table><thead><tr><th>Store</th><th>Fridge stock</th><th>Screen now</th><th>Kaci</th></tr></thead><tbody>${S.stores.map((s,i)=>`<tr class="click" data-open="${i}" tabindex="0"><td><b>${s.n}</b></td><td>${minibars(s)}</td><td>${chip(i)}</td><td>${kaciStatus(i)}</td></tr>`).join('')}</tbody></table></div><div class="legend">${SKUS.map(k=>`<span><i class="dot" style="--c:${k.color}"></i>${k.name}</span>`).join('')}<span>Dashed red: sold out</span></div></div>
- <div class="card"><h3>Live activity <small>${time(S.t)}</small></h3><ul class="feed">${S.feed.map(f=>`<li><time>${time(f.t)}</time><span>${f.m}</span></li>`).join('')}</ul></div></div>`};
+ const rq=[];S.req.forEach((r,si)=>SKUS.forEach(k=>{const v=r[k.id];if(v.wk)rq.push({si,k,v})}));rq.sort((a,b)=>b.v.wait-a.v.wait||b.v.wk-a.v.wk);
+ return `<div class="kpis" id="kpiEl"><div class="kpi hot"><b>${S.prevented}</b><span>Stock-outs prevented by Kaci orders this week</span></div><div class="kpi"><b>${S.tasksDone}</b><span>Staff tasks completed this week</span></div><div class="kpi"><b>${shopperReqs()}</b><span>Shopper requests captured this week</span></div><div class="kpi"><b>${sold}</b><span>Items sold this week</span></div></div>
+ <div class="kpis k2"><div class="kpi"><b>${S.sugs.length}</b><span>Kaci restock drafts waiting for approval</span></div><div class="kpi"><b>${S.orders.length+S.tasks.length}</b><span>Restock orders on the way</span></div><div class="kpi"><b>${eur(t.c)}</b><span>Ad money protected ${bdg('opt')}</span></div><div class="kpi"><b>${playing} / 6</b><span>Screens running paid ads ${bdg('opt')}</span></div></div>
+ <div class="g2"><div class="card" id="netEl"><h3>Store network <small>Click a store to open it</small></h3><div class="scroll"><table><thead><tr><th>Store</th><th>Fridge stock</th><th>Screen now ${bdg('opt')}</th><th>Kaci</th></tr></thead><tbody>${S.stores.map((s,i)=>`<tr class="click" data-open="${i}" tabindex="0"><td><b>${s.n}</b></td><td>${minibars(s)}</td><td>${chip(i)}</td><td>${kaciStatus(i)}</td></tr>`).join('')}</tbody></table></div><div class="legend">${SKUS.map(k=>`<span><i class="dot" style="--c:${k.color}"></i>${k.name}</span>`).join('')}<span>Dashed red: sold out</span></div></div>
+ <div style="display:grid;gap:18px"><div class="card" id="reqEl"><h3>Shopper requests <small>From the QR shopper page · click to open</small></h3><ul class="reqs">${rq.slice(0,4).map(({si,k,v})=>`<li data-shop="${si}" tabindex="0"><span><b>${v.wk} shopper${v.wk>1?'s':''}</b> asked for ${k.name} at ${S.stores[si].n} this week</span>${v.wait?`<span class="chip stop">${v.wait} waiting</span>`:`<span class="chip ok">Back · ${v.told} emailed</span>`}</li>`).join('')}${S.asks.slice(0,3).map(q=>`<li data-shop="${q.s}" tabindex="0"><span><b>${q.n} shopper${q.n>1?'s':''}</b> asked for ${esc(q.name)} at ${S.stores[q.s].n}</span><span class="chip house">Not stocked yet</span></li>`).join('')}</ul></div>
+ <div class="card"><h3>Live activity <small>${time(S.t)}</small></h3><ul class="feed">${S.feed.map(f=>`<li><time>${time(f.t)}</time><span>${f.m}</span></li>`).join('')}</ul></div></div></div>`};
 V.store=()=>{const s=S.stores[S.sel],worst=[...SKUS].sort((a,b)=>runout(s,a.id)-runout(s,b.id))[0],cid=S.chartSku||worst.id,ck=sku(cid);
  return `<div class="storehead"><select id="storeSel" aria-label="Choose store">${S.stores.map((x,i)=>`<option value="${i}" ${i===S.sel?'selected':''}>${x.n}</option>`).join('')}</select><div class="btnrow">${SKUS.map(k=>`<button class="gh sm" data-sell="${k.id}">Sell 4 ${k.short}</button>`).join('')}<button class="sm" data-restock="1">Restock all</button></div></div>
  <div class="stage" id="stageEl"><div>${fridge(s)}</div><div style="display:grid;gap:18px">${screen(s)}
  <div class="card" id="fcEl"><h3>Stock and forecast <small>Solid: last 24h · dashed: Kaci forecast · shaded: likely run-out window</small></h3><div class="btnrow" style="margin-bottom:8px">${SKUS.map(k=>`<button class="gh sm ${k.id===cid?'sel':''}" data-chart="${k.id}">${k.short}</button>`).join('')}</div>${chart(s,cid)}<div class="legend"><span>${s.stock[cid]===0?`<b style="color:#c62828">${ck.name} is sold out.</b> Its ad is paused here and the brand is not charged.`:`${ck.name} runs out in about <b>${Math.max(1,Math.round(runout(s,cid)))} hours</b> at the current pace.`}</span>${kaciStatus(S.sel)}</div></div></div></div>`};
 V.media=()=>{const t=tot();
- return `<div class="kpis"><div class="kpi"><b>${eur(t.p)}</b><span>Paid by brands</span></div><div class="kpi"><b>${eur(t.d)}</b><span>Ad time delivered while in stock</span></div><div class="kpi hot"><b>${eur(t.c)}</b><span>Credited back: paused while sold out</span></div><div class="kpi"><b>${eur(t.d*.2)}</b><span>Platform revenue (20%)</span></div></div>
+ return `<div class="banner" style="--c:#ff6a13">${bdg('opt')}<span><b>Optional add-on to the pilot.</b> A brand's ad plays on the store screen only where its product is in stock, and pauses itself when the shelf is empty. In the pilot, KAAZ staff upload each brand's ad, and each brand gets a simple sales-and-ad report.</span></div>
+ <div class="kpis"><div class="kpi"><b>${eur(t.p)}</b><span>Paid by brands</span></div><div class="kpi"><b>${eur(t.d)}</b><span>Ad time delivered while in stock</span></div><div class="kpi hot"><b>${eur(t.c)}</b><span>Credited back: paused while sold out</span></div><div class="kpi"><b>${eur(t.d*.2)}</b><span>Platform revenue (20%)</span></div></div>
  <div class="g2"><div style="display:grid;gap:14px">${S.camps.map(c=>{const k=sku(c.sku);return `<div class="card camp" ${c.id==='C-201'?'id="campEl"':''}><h3><span><i class="dot" style="--c:${k.color}"></i>${k.name} · ${c.id}</span><small>${c.stores.length} stores · ${eur(c.paid)} paid</small></h3><div class="bar"><i style="width:${c.deliv/c.paid*100}%;background:${k.color}"></i><i style="width:${c.cred/c.paid*100}%;background:#16794a"></i></div><div class="legend"><span><i class="dot" style="--c:${k.color}"></i>Delivered ${eur(c.deliv)}</span><span><i class="dot" style="--c:#16794a"></i>Credited back ${eur(c.cred)}</span><span>Remaining ${eur(c.paid-c.deliv-c.cred)}</span></div><div class="chips">${c.stores.map((si,j)=>{const s=S.stores[si];return c.hrs[j]<=0?`<span class="chip house">${s.n}: ended</span>`:s.stock[c.sku]===0?`<span class="chip stop">${s.n}: paused</span>`:`<span class="chip play">${s.n}</span>`}).join('')}</div></div>`}).join('')}</div>
- <div class="card"><h3>Book a campaign <small>What a brand does in the supplier portal</small></h3><div class="form"><label>Brand<select id="fsku">${SKUS.map(k=>`<option value="${k.id}" ${S.form.sku===k.id?'selected':''}>${k.name}</option>`).join('')}</select></label><div class="checks">${S.stores.map((s,i)=>`<label><input type="checkbox" data-fst="${i}" ${S.form.stores.includes(i)?'checked':''}>${s.n}</label>`).join('')}</div><label>Weeks<select id="fwk">${[1,2,3,4].map(w=>`<option ${S.form.weeks===w?'selected':''}>${w}</option>`).join('')}</select></label><div class="btnrow" style="justify-content:space-between;align-items:center"><span class="big">${eur(S.form.stores.length*S.form.weeks*50)}</span><button class="or" id="bookBtn" ${S.form.stores.length?'':'disabled'}>Book and pay</button></div><p class="note">€50 per store per week. In the real product, payment runs through Stripe Connect; here it is simulated. The ad plays only where ${sku(S.form.sku).name} is in stock.</p></div></div></div>`};
-V.kaci=()=>`<div class="switch" id="autoEl"><div><b>Execute tier: let Kaci send routine orders itself</b><p>Only restock orders under €100. Everything else stays Recommend, then Prepare, then your approval.</p></div><button class="tog" role="switch" aria-checked="${S.auto}" aria-label="Let Kaci send orders under €100" id="autoTog"></button></div>
- <div class="g2"><div class="card" id="sugEl"><h3>Suggestions <small>${S.sugs.length} waiting for you</small></h3><div style="display:grid;gap:12px">${S.sugs.length?S.sugs.map((g,i)=>{const s=S.stores[g.s];return `<div class="sug"><div class="btnrow" style="justify-content:space-between;align-items:center"><span class="tier ${g.stage==='rec'?'t-rec':'t-pre'}">${g.stage==='rec'?'RECOMMEND':'PREPARE'}</span><span class="conf">Confidence ${g.conf}%</span></div><p><b>${s.n}</b>: ${s.stock[g.first]===0?sku(g.first).name+' is sold out and its ad is paused.':sku(g.first).name+' runs out in about '+Math.max(1,Math.round(runout(s,g.first)))+' hours.'}</p>${g.stage==='pre'?`<div class="po">${Object.entries(g.q).map(([k,v])=>`<div><span>${sku(k).name}</span><b>${v} units</b></div>`).join('')}<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:6px"><span>Warehouse cost</span><b>${eur(g.cost)}</b></div></div>`:''}<div class="btnrow">${g.stage==='rec'?`<button class="or sm" data-prep="${i}">Prepare order</button>`:`<button class="or sm" data-send="${i}">Approve and send</button>`}<button class="gh sm" data-dis="${i}">Dismiss</button></div></div>`}).join(''):'<p class="note">Nothing waiting. Kaci is watching 24 products across 6 stores.</p>'}</div>
+ <div class="card"><h3><span>Book a campaign ${bdg('after')}</span><small>Self-service booking for brands</small></h3><p class="note" style="margin:-4px 0 12px">Comes after the pilot. In the pilot, KAAZ staff upload the ads themselves.</p><div class="form"><label>Brand<select id="fsku">${SKUS.map(k=>`<option value="${k.id}" ${S.form.sku===k.id?'selected':''}>${k.name}</option>`).join('')}</select></label><div class="checks">${S.stores.map((s,i)=>`<label><input type="checkbox" data-fst="${i}" ${S.form.stores.includes(i)?'checked':''}>${s.n}</label>`).join('')}</div><label>Weeks<select id="fwk">${[1,2,3,4].map(w=>`<option ${S.form.weeks===w?'selected':''}>${w}</option>`).join('')}</select></label><div class="btnrow" style="justify-content:space-between;align-items:center"><span class="big">${eur(S.form.stores.length*S.form.weeks*50)}</span><button class="or" id="bookBtn" ${S.form.stores.length?'':'disabled'}>Book and pay</button></div><p class="note">€50 per store per week. In the real product, payment runs through Stripe Connect; here it is simulated. The ad plays only where ${sku(S.form.sku).name} is in stock.</p></div></div></div>`};
+V.kaci=()=>`<div class="switch" id="autoEl"><div><b>Execute tier: let Kaci send routine orders itself</b> ${bdg('after')}<p>Only restock orders under €100. In the pilot, a person approves every order: Recommend, then Prepare, then your tap.</p></div><button class="tog" role="switch" aria-checked="${S.auto}" aria-label="Let Kaci send orders under €100" id="autoTog"></button></div>
+ <div class="g2"><div class="card" id="sugEl"><h3>Suggestions <small>${S.sugs.length} waiting for you</small></h3><div style="display:grid;gap:12px">${S.sugs.length?S.sugs.map((g,i)=>{const s=S.stores[g.s];return `<div class="sug"><div class="btnrow" style="justify-content:space-between;align-items:center"><span class="tier ${g.stage==='rec'?'t-rec':'t-pre'}">${g.stage==='rec'?'RECOMMEND':'PREPARE'}</span><span class="conf">Confidence ${g.conf}%</span></div><p><b>${s.n}</b>: ${s.stock[g.first]===0?sku(g.first).name+' is sold out'+(liveCamps(g.s).some(c=>c.sku===g.first)?' and its ad is paused':'')+'.'+(S.req[g.s][g.first].wait?' '+S.req[g.s][g.first].wait+' shoppers are waiting for it.':''):sku(g.first).name+' runs out in about '+Math.max(1,Math.round(runout(s,g.first)))+' hours.'}</p>${g.stage==='pre'?`<div class="po">${Object.entries(g.q).map(([k,v])=>`<div><span>${sku(k).name}</span><b>${v} units</b></div>`).join('')}<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:6px"><span>Warehouse cost</span><b>${eur(g.cost)}</b></div></div>`:''}<div class="btnrow">${g.stage==='rec'?`<button class="or sm" data-prep="${i}">Prepare order</button>`:`<button class="or sm" data-send="${i}">Approve and send</button>`}<button class="gh sm" data-dis="${i}">Dismiss</button></div></div>`}).join(''):'<p class="note">Nothing waiting. Kaci is watching 24 products across 6 stores.</p>'}</div>
  ${S.orders.length?`<h3 style="margin-top:18px">On the way</h3>${S.orders.map(o=>`<div class="btnrow" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span><span class="tier t-exe">SENT</span> ${o.id} · ${S.stores[o.s].n}</span><span class="note">arrives in ${o.eta}h</span></div>`).join('')}`:''}</div>
- <div class="card"><h3>Ask Kaci <small>Answers come from live store data</small></h3><div class="chat" id="chatEl">${S.chat.map(c=>`<div class="msg ${c.k?'k':'me'}">${c.m}</div>`).join('')}</div><div class="ask">${[['first','Which store needs stock first?'],['best','Best-selling store this week?'],['saved','How much ad money did we protect?'],['ads','Which ads are paused right now?']].map(([q,t])=>`<button class="gh sm" data-ask="${q}">${t}</button>`).join('')}</div></div></div>`;
+ <div class="card"><h3><span>Ask Kaci ${bdg('after')}</span><small>Plain-language answers from live store data</small></h3><div class="chat" id="chatEl">${S.chat.map(c=>`<div class="msg ${c.k?'k':'me'}">${c.m}</div>`).join('')}</div><div class="ask">${[['first','Which store needs stock first?'],['best','Best-selling store this week?'],['saved','How much ad money did we protect?'],['ads','Which ads are paused right now?']].map(([q,t])=>`<button class="gh sm" data-ask="${q}">${t}</button>`).join('')}</div></div></div>`;
 V.staff=()=>{const s=S.stores[S.sel],si=S.sel,tk=S.tasks.filter(k=>k.s===si),inc=S.orders.filter(o=>o.s===si),low=SKUS.filter(k=>s.stock[k.id]>0&&(runout(s,k.id)<8||s.stock[k.id]<=5));
  return `<div class="storehead"><select id="storeSel" aria-label="Choose store">${S.stores.map((x,i)=>`<option value="${i}" ${i===S.sel?'selected':''}>${x.n}</option>`).join('')}</select><span class="note">What the team at ${s.n} sees on their phone</span></div>
  <div class="staffwrap"><div class="phone" id="phoneEl"><div class="pscr"><div class="notch"></div><div class="phead"><b>KAAZ Staff</b><span>${s.n} · ${time(S.t)}</span></div><div class="pbody">
@@ -374,22 +457,50 @@ V.staff=()=>{const s=S.stores[S.sel],si=S.sel,tk=S.tasks.filter(k=>k.s===si),inc
  <h4>Running low</h4>${low.length?low.map(k=>`<div class="prow"><span>${k.name}</span><b style="color:#c62828">${s.stock[k.id]} left</b></div>`).join(''):'<div class="prow"><span>Everything well stocked</span></div>'}
  </div><div class="ptabs"><span><b>Tasks</b></span><span>Stock</span><span>Messages</span></div></div></div>
  <div>${fridge(s)}</div>
- <div class="card why"><h3>Store screen <small>live</small></h3>${screen(s)}<h3 style="margin-top:16px">Why staff like it</h3><p class="note" style="font-size:14px;line-height:1.6;color:var(--ink)">One clear task at a time, written by Kaci from live stock. No spreadsheets, no guessing which fridge needs what.</p><p class="note" style="font-size:14px;line-height:1.6;margin-top:10px">Tap <b>Done</b> and watch the fridge refill. If a sold-out brand's ad was paused, it turns back on by itself.</p><p class="note" style="margin-top:10px">The real app runs in the phone browser, in Dutch and English.</p></div></div>`};
+ <div class="card why"><h3><span>Store screen ${bdg('opt')}</span><small>live</small></h3>${screen(s)}<h3 style="margin-top:16px">Why staff like it</h3><p class="note" style="font-size:14px;line-height:1.6;color:var(--ink)">One clear task at a time, written by Kaci from live stock. No spreadsheets, no guessing which fridge needs what.</p><p class="note" style="font-size:14px;line-height:1.6;margin-top:10px">Tap <b>Done</b> and watch the fridge refill. Shoppers who asked for a sold-out item get a "Back in stock" email, and a paused ad (optional screens) turns back on by itself.</p><p class="note" style="margin-top:10px">The real app runs in the phone browser, in Dutch and English.</p></div></div>`};
 V.ledger=()=>{const acc={};S.jrnl.forEach(e=>e.lines.forEach(([a,d,c])=>{acc[a]=acc[a]||{d:0,c:0};acc[a].d+=d;acc[a].c+=c}));const D=Object.values(acc).reduce((x,a)=>x+a.d,0),C=Object.values(acc).reduce((x,a)=>x+a.c,0);
- return `<div class="g2"><div class="card" id="jEl"><h3>Journal <small>Newest first · every debit has a matching credit</small></h3><div class="scroll"><table class="je"><thead><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody>${S.jrnl.slice(0,10).map((e,ei)=>`<tr class="desc${ei<S.flashN?' flash':''}"><td colspan="3">${time(e.t)} · ${e.desc}</td></tr>${e.lines.map(([a,d,c])=>`<tr class="${ei<S.flashN?'flash':''}"><td class="${c?'cr':'acct'}">${a}</td><td class="n">${d?eur(d):''}</td><td class="n">${c?eur(c):''}</td></tr>`).join('')}`).join('')}</tbody></table></div></div>
+ return `<div class="banner">${bdg('after')}<span><b>After the pilot.</b> When brands book and pay online, every euro is recorded in this double-entry ledger. It is designed in from day one and built once the pilot numbers ask for it.</span></div>
+ <div class="g2"><div class="card" id="jEl"><h3>Journal <small>Newest first · every debit has a matching credit</small></h3><div class="scroll"><table class="je"><thead><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody>${S.jrnl.slice(0,10).map((e,ei)=>`<tr class="desc${ei<S.flashN?' flash':''}"><td colspan="3">${time(e.t)} · ${e.desc}</td></tr>${e.lines.map(([a,d,c])=>`<tr class="${ei<S.flashN?'flash':''}"><td class="${c?'cr':'acct'}">${a}</td><td class="n">${d?eur(d):''}</td><td class="n">${c?eur(c):''}</td></tr>`).join('')}`).join('')}</tbody></table></div></div>
  <div class="card" id="tbEl"><h3>Trial balance <small>All ${S.jrnl.length} entries</small></h3><table><thead><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody>${Object.entries(acc).map(([a,v])=>`<tr><td>${a}</td><td class="n">${v.d?eur(v.d):''}</td><td class="n">${v.c?eur(v.c):''}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="n"><b>${eur(D)}</b></td><td class="n"><b>${eur(C)}</b></td></tr></tbody></table><p style="margin:14px 0 8px"><span class="bal">${Math.abs(D-C)<.005?'✓ Debits equal credits. The books balance.':'Out of balance'}</span></p><p class="note">In the real product, money moves through Stripe Connect. This ledger is the record that auditors and brands can check.</p></div></div>`};
 V.supplier=()=>{const c=S.camps[0],sold=S.stores.reduce((a,s)=>a+s.sold.volt,0);
- return `<div class="lock" id="lockEl"><b>Signed in as Voltage Energy.</b> Brands see only their own products and campaigns. KAAZ's other suppliers, margins and stock stay hidden.</div>
+ return `<div class="banner">${bdg('after')}<span><b>After the pilot.</b> A supplier analytics login KAAZ can sell to brands. In the pilot, each brand gets a simple report instead (with the optional ads).</span></div>
+ <div class="lock" id="lockEl"><b>Signed in as Voltage Energy.</b> Brands see only their own products and campaigns. KAAZ's other suppliers, margins and stock stay hidden.</div>
  <div class="kpis"><div class="kpi"><b>${sold}</b><span>Voltage sold this week</span></div><div class="kpi"><b>${eur(c.deliv)}</b><span>Ad time delivered while in stock</span></div><div class="kpi hot"><b>${eur(c.cred)}</b><span>Credited back to you</span></div><div class="kpi"><b>${S.stores.filter(s=>s.stock.volt===0).length}</b><span>Stores sold out right now</span></div></div>
  <div class="card"><h3>Your product, store by store</h3><div class="scroll"><table><thead><tr><th>Store</th><th class="n">In stock</th><th class="n">Sold</th><th>Your ad</th></tr></thead><tbody>${S.stores.map(s=>`<tr><td>${s.n}</td><td class="n">${s.stock.volt}</td><td class="n">${s.sold.volt}</td><td>${s.stock.volt===0?'<span class="chip stop">Paused, not charged</span>':'<span class="chip play">Eligible to play</span>'}</td></tr>`).join('')}</tbody></table></div></div>`};
 
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function qrSvg(si){const N=25,on=[];let h=2166136261^(si+1)*97;const fin=(x,y)=>{for(let i=0;i<7;i++)for(let j=0;j<7;j++)if(i===0||i===6||j===0||j===6||(i>1&&i<5&&j>1&&j<5))on.push([x+i,y+j])};
+ const inF=(i,j)=>(i<8&&j<8)||(i>N-9&&j<8)||(i<8&&j>N-9);
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++){if(inF(i,j))continue;h=Math.imul(h^(i*31+j),16777619);if((h>>>13)&1)on.push([i,j])}
+ fin(0,0);fin(N-7,0);fin(0,N-7);
+ return `<svg viewBox="-2 -2 ${N+4} ${N+4}" role="img" aria-label="Example QR code for ${S.stores[si].n}"><path fill="#10182b" d="${on.map(([x,y])=>`M${x} ${y}h1v1h-1z`).join('')}"/></svg>`}
+V.shopper=()=>{const si=S.sel,s=S.stores[si],l=L[S.lang],nl=S.lang==='nl',q=S.shopQ.trim().toLowerCase(),subd=S.subd[si]||{},fx=S.shopFx&&S.shopFx.s===si?S.shopFx.id:null;
+ const items=SKUS.filter(k=>!q||k.name.toLowerCase().includes(q)||SIZE[k.id].join(' ').includes(q));
+ const row=k=>{const n=s.stock[k.id],sz=SIZE[k.id][nl?1:0];
+  const right=n===0?(subd[k.id]?`<span class="sub">${l.subd}</span>`:`<button class="or" data-notify="${k.id}">${l.notify}</button>`):n<=5?`<span class="st-low">${l.low(n)}</span>`:`<span class="st-ok">${l.ok}</span>`;
+  const form=n===0&&!subd[k.id]&&S.nform===k.id?`<div class="nf"><div><input id="mailIn" type="email" aria-label="${l.email}" value="${esc(S.mail)}"><button class="or" data-nconf="${k.id}">${l.confirm}</button></div><p class="optin">${l.optin}</p></div>`:'';
+  return `<div class="item${fx===k.id?' flash':''}" data-item="${k.id}"><div class="th">${pack(k)}</div><p>${k.name}<small>${sz}${n===0?' · '+(nl?'Uitverkocht':'Sold out'):''}</small></p>${right}${form}</div>`};
+ const m=S.mails.find(m=>m.s===si),mk=m&&sku(m.id);
+ const mine=SKUS.filter(k=>S.req[si][k.id].wk),asks=S.asks.filter(a=>a.s===si);
+ return `<div class="storehead"><select id="storeSel" aria-label="Choose store">${S.stores.map((x,i)=>`<option value="${i}" ${i===si?'selected':''}>${x.n}</option>`).join('')}</select><span class="note">What a shopper at ${s.n} sees after scanning the QR code</span></div>
+ <div class="staffwrap" id="shopWrap"><div class="phone" id="shopPhone"><div class="pscr"><div class="notch"></div><div class="shead"><div><b>KAAZ ${s.n}</b><span>${nl?'Live voorraad':'Live stock'} · ${time(S.t).slice(4)}</span></div><div class="lang" role="group" aria-label="Language"><button data-lang="nl" aria-pressed="${nl}">NL</button><button data-lang="en" aria-pressed="${!nl}">EN</button></div></div>
+ <div class="sbody"><input class="ssearch" id="shopQ" type="search" placeholder="${l.search}" aria-label="${l.search}" value="${esc(S.shopQ)}"><p class="slabel">${l.now}</p>${items.length?items.map(row).join(''):`<p class="note" style="padding:4px">${l.none}</p>`}
+ <div class="askbox" id="askEl"><b>${l.cant}</b><p>${l.cantp}</p>${S.askDone===si?`<p class="thanks">${l.thanks}</p>`:''}<div><input id="askIn" placeholder="${l.ph}" aria-label="${l.cant}" value="${esc(S.askText)}"><button class="gh" id="askBtn">${l.ask}</button></div></div><p class="optin">${l.optin}</p></div></div></div>
+ <div style="display:grid;gap:18px"><div class="card"><h3>Scan in store <small>No app, no login</small></h3><div class="qr">${qrSvg(si)}<p class="note" style="font-size:13.5px;color:var(--ink)">A QR code on the door, fridge and shelf at ${s.n} opens this page in the phone browser.</p></div><ol class="steps3"><li><i>1</i><span>Scan the QR code. The page opens in Dutch or English.</span></li><li><i>2</i><span>See what's in stock right now, live from the POS and smart fridges, for this store only.</span></li><li><i>3</i><span>Tap "Notify me" or ask for something new. Opt-in only, GDPR-compliant.</span></li></ol></div>
+ <div class="card" id="mailEl"><h3>"Back in stock" email <small>Sent automatically</small></h3>${m?`<div class="mail${m.fresh?' popin':''}"><div class="mh"><span>From: KAAZ ${S.stores[m.s].n}</span><b>${mk.name} ${l.back} KAAZ ${S.stores[m.s].n}</b></div><div class="mb">${pack(mk)}<div><p>${l.hi} KAAZ ${S.stores[m.s].n}.</p><span class="go">${l.see}</span><p class="optin" style="text-align:left;margin-top:8px">${l.onetime}</p></div></div></div><p class="sent">✓ Sent to ${m.n} shopper${m.n>1?'s':''} who tapped "Notify me" · ${time(m.t)}</p>`:`<p class="note" style="font-size:13.5px">When a sold-out item is restocked here, everyone who tapped "Notify me" gets this email straight away. Try it: tap "Notify me" on the phone, then restock the item below.</p>`}</div></div>
+ <div class="card why" id="kaazEl"><h3>What KAAZ sees <small>${s.n} · this week</small></h3>${mine.length||asks.length?`<ul class="reqs">${mine.map(k=>{const v=S.req[si][k.id];return `<li><span><b>${v.wk}</b> asked for ${k.name}</span>${v.wait?`<span class="chip stop">${v.wait} waiting</span>`:`<span class="chip ok">Back · ${v.told} emailed</span>`}</li>`}).join('')}${asks.map(a=>`<li><span><b>${a.n}</b> asked for ${esc(a.name)}</span><span class="chip house">Not stocked yet</span></li>`).join('')}</ul>`:'<p class="note">No requests from this store yet.</p>'}
+ <p class="note" style="font-size:14px;line-height:1.6;color:var(--ink);margin-top:12px">A POS only records what sold. These requests show what shoppers wanted but couldn't buy, store by store. That is demand KAAZ never saw before.</p>
+ <h3 style="margin-top:16px">Try it <small>Demo controls</small></h3><div class="tryrow">${SKUS.map(k=>s.stock[k.id]===0?`<button class="or sm" data-rs="${k.id}">Restock ${k.short}</button>`:`<button class="gh sm" data-so="${k.id}">Sell out ${k.short}</button>`).join('')}</div><p class="note" style="margin-top:8px">In the pilot, the POS and smart fridges update this every few minutes.</p></div></div>`};
+
 function render(force){
  if(!force&&Date.now()-S.hold<450)return;
+ const ae=document.activeElement,fid=ae&&ae.id&&ae.tagName==='INPUT'&&$('view').contains(ae)?ae.id:null,fpos=fid&&ae.type!=='email'?ae.selectionStart:null;
  $('clock').textContent=time(S.t);
- $('navbtns').innerHTML=VIEWS.map(([v,t])=>`<button data-view="${v}" ${S.view===v?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${ICON[v]}</svg>${t}${v==='kaci'&&S.sugs.length?` <span class="chip stop" style="margin-left:auto;padding:1px 8px">${S.sugs.length}</span>`:''}</button>`).join('');
- $('vtitle').textContent=VIEWS.find(v=>v[0]===S.view)[1]+(S.view==='store'||S.view==='staff'?' · '+S.stores[S.sel].n:'');
+ $('navbtns').innerHTML=VIEWS.map(([v,t,b])=>`<button data-view="${v}" ${S.view===v?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${ICON[v]}</svg>${t}<span class="nr">${v==='kaci'&&S.sugs.length?`<span class="chip stop" style="padding:1px 8px">${S.sugs.length}</span>`:''}${bdg(b)}</span></button>`).join('');
+ $('vtitle').textContent=VIEWS.find(v=>v[0]===S.view)[1]+(S.view==='store'||S.view==='staff'||S.view==='shopper'?' · '+S.stores[S.sel].n:'');
  $('view').innerHTML=V[S.view]();
- S.stores.forEach(x=>x.fx=null);S.fxDraw=false;S.flashN=0;
+ if(fid){const e=$(fid);if(e){e.focus({preventScroll:true});if(fpos!=null)try{e.setSelectionRange(fpos,fpos)}catch(_){}}}
+ S.stores.forEach(x=>x.fx=null);S.fxDraw=false;S.flashN=0;S.shopFx=null;S.mails.forEach(m=>m.fresh=false);
  const ch=$('chatEl');if(ch)ch.scrollTop=ch.scrollHeight;
  if(T.on)spot();
 }
@@ -404,6 +515,13 @@ function act(el){const d=el.dataset;
  if(d.view){S.view=d.view;render(true);window.scrollTo(0,0);return}
  if(d.open!=null){S.sel=+d.open;S.chartSku=null;S.view='store';render(true);window.scrollTo(0,0);return}
  if(d.chart){S.chartSku=d.chart;render(true);return}
+ if(d.shop!=null){S.sel=+d.shop;S.view='shopper';render(true);window.scrollTo(0,0);return}
+ if(d.lang){S.lang=d.lang;render(true);return}
+ if(d.notify){S.nform=d.notify;render(true);const e=$('mailIn');if(e&&!T.on)e.focus({preventScroll:true});return}
+ if(d.nconf){const si=S.sel,id=d.nconf,r=S.req[si][id];r.wk++;r.wait++;(S.subd[si]=S.subd[si]||{})[id]=true;S.nform=null;log('A shopper at '+S.stores[si].n+' scanned the QR code and tapped "Notify me" on '+sku(id).name+' ('+r.wait+' waiting)');render(true);return}
+ if(el.id==='askBtn'){const t=S.askText.trim(),si=S.sel;if(!t)return;const a=S.asks.find(a=>a.s===si&&a.name.toLowerCase()===t.toLowerCase());if(a)a.n++;else S.asks.unshift({s:si,name:t.slice(0,40),n:1});S.askText='';S.askDone=si;log('A shopper at '+S.stores[si].n+' asked the store to stock "'+esc(t.slice(0,40))+'"');render(true);return}
+ if(d.rs){restockItem(S.sel,d.rs,'You (demo)');render(true);return}
+ if(d.so){const s=S.stores[S.sel],id=d.so;s.sold[id]+=s.stock[id];s.stock[id]=0;s.hist[id][s.hist[id].length-1]=0;log(sku(id).name+' sold out at '+s.n);refreshScreen(s);think();render(true);return}
  if(d.sell){const s=S.stores[S.sel],id=d.sell,q=Math.min(4,s.stock[id]);if(q){s.stock[id]-=q;s.sold[id]+=q;s.sales[id].push(q);s.sales[id].shift();s.hist[id][s.hist[id].length-1]=s.stock[id];log(q+' '+sku(id).short+' sold at '+s.n+(s.stock[id]===0?'. Sold out':''));refreshScreen(s);think()}S.chartSku=id;render(true);return}
  if(d.restock){const s=S.stores[S.sel];SKUS.forEach(k=>{s.stock[k.id]=CAP;s.hist[k.id][s.hist[k.id].length-1]=CAP});S.sugs=S.sugs.filter(g=>g.s!==S.sel);log('Manual restock at '+s.n);refreshScreen(s);render(true);return}
  if(d.prep!=null){const g=S.sugs[+d.prep];g.stage='pre';log('Kaci prepared a restock order for '+S.stores[g.s].n+' ('+eur(g.cost)+')');render(true);return}
@@ -425,21 +543,22 @@ const CAL='https://calendly.com/tarun-parashar-alicorninfotech/30min';
 const later=(ms,fn)=>T.timers.push(setTimeout(fn,ms));
 const follow=id=>{if(innerWidth<860){const el=$(id);if(el)el.scrollIntoView({block:'start',behavior:'smooth'})}};
 function tap(sel,fn){const el=document.querySelector(sel);if(el){el.classList.add('tapped');el.focus({preventScroll:true})}setTimeout(fn,520)}
-function sellOne(){const s=S.stores[3];if(s.stock.volt<=0)return;const before=Math.ceil(s.stock.volt/4);s.stock.volt--;s.sold.volt++;s.hist.volt[23]=s.stock.volt;const after=Math.ceil(s.stock.volt/4);if(after<before)s.fx={id:'volt',out:after};if(s.stock.volt===0){log('Voltage Energy sold out at Utrecht Neude');refreshScreen(s);think()}render(true)}
+function sellOne(id){const s=S.stores[3];if(s.stock[id]<=0)return;const before=Math.ceil(s.stock[id]/4);s.stock[id]--;s.sold[id]++;s.hist[id][23]=s.stock[id];const after=Math.ceil(s.stock[id]/4);if(after<before)s.fx={id,out:after};if(s.stock[id]===0){log(sku(id).name+' sold out at Utrecht Neude');refreshScreen(s)}render(true)}
+const press=sel=>tap(sel,()=>{const e=document.querySelector(sel);if(e)act(e)});
 const steps=[
- {v:'overview',el:'netEl',dur:6500,h:'This is KAAZ, live',p:'Six stores, four drink brands and a screen in every store. Stock streams in from the POS and smart fridges every few minutes.'},
- {v:'store',sel:3,chart:'volt',el:'fcEl',dur:8000,h:'Kaci sees the run-out coming',p:'At Utrecht Neude, Voltage Energy is selling fast. The dashed line is Kaci\'s forecast of when the fridge will be empty.',setup:()=>{const s=S.stores[3];s.stock.volt=5;s.hist.volt=s.hist.volt.map((v,i)=>i<12?Math.min(24,22-Math.floor(i/3)):Math.max(5,19-Math.round((i-12)*1.2)));s.hist.volt[23]=5;s.sales.volt=s.sales.volt.map((v,i)=>i%3?1:2);S.sugs=S.sugs.filter(g=>g.s!==3);S.orders=S.orders.filter(o=>o.s!==3);S.tasks=S.tasks.filter(k=>k.s!==3);s.showing='volt';s.lastShown='volt';s.lastBanner=false;S.fxDraw=true}},
- {v:'store',sel:3,chart:'volt',el:'stageEl',dur:9500,h:'The fridge empties. The ad stops itself',p:'Watch the last cans sell. The moment Voltage is gone, the screen switches to a brand that is in stock. No shopper sees an ad for something they can\'t buy.',scene:[[900,sellOne],[1600,sellOne],[2300,sellOne],[3000,sellOne],[3700,sellOne],[4300,()=>follow('tvEl')]]},
- {v:'media',el:'campEl',dur:7000,h:'The brand isn\'t charged for it',p:'Every hour the ad was paused is credited back to Voltage Energy. Brands pay only for screen time where a sale is possible.',setup:()=>{for(let i=0;i<3;i++)step(false)},after:()=>{const k=document.querySelector('.kpi.hot');if(k)k.classList.add('bump')}},
- {v:'kaci',el:'sugEl',dur:8000,h:'Kaci drafts the fix. You approve',p:'Recommend, then Prepare, then one tap from you. Routine orders under €100 can even run on autopilot with the Execute switch.',setup:()=>{think();S.sugs.filter(g=>g.s===3).forEach(g=>g.stage='pre');const i=S.sugs.findIndex(g=>g.s===3);if(i>0)S.sugs.unshift(S.sugs.splice(i,1)[0])},scene:[[3600,()=>tap('[data-send="0"]',()=>{const g=S.sugs.find(g=>g.s===3);if(g)send(g,false);render(true)})]]},
- {v:'staff',sel:3,el:'phoneEl',dur:9500,h:'The store team gets one clear task',p:'The delivery lands on the staff app. One tap on Done: the fridge refills, and the Voltage ad comes back on the store screen by itself.',setup:()=>{const g=S.sugs.find(g=>g.s===3);if(g)send(g,false);const o=S.orders.find(o=>o.s===3);if(o){S.orders=S.orders.filter(x=>x!==o);arrive(o)}const s=S.stores[3];s.lastShown=s.showing},scene:[[3800,()=>tap('[data-done]',()=>{const k=S.tasks.find(k=>k.s===3);if(!k)return;const s=S.stores[3];const from=Math.ceil(s.stock.volt/4);complete(k,false);s.fx={id:'volt',from};render(true);later(500,()=>follow('fridgeEl'));later(3000,()=>follow('tvEl'))})]]},
- {v:'ledger',el:'tbEl',dur:7000,h:'Every euro on the books',p:'Brand payments, the 20% platform share, agency payouts and credits are all double-entry. Debits always equal credits.',setup:()=>{const n=S.jrnl.length;S.camps.forEach(flush);S.flashN=S.jrnl.length-n}},
- {v:'supplier',el:'lockEl',dur:7000,h:'Brands see only their own data',p:'This is Voltage Energy\'s login: their stock, sales and ad money, nothing else. KAAZ can sell this as supplier analytics seats.'}];
+ {v:'overview',el:'kpiEl',dur:6000,h:'This is KAAZ, live',p:'Six example stores (the pilot covers all 25). Stock streams in from the POS and smart fridges every few minutes. Up top: the numbers the pilot is judged on.'},
+ {v:'store',sel:3,chart:'volt',el:'fcEl',dur:7500,h:'Kaci sees the run-out coming',p:'At Utrecht Neude, Voltage Energy is selling fast. The dashed line is Kaci\'s forecast: the fridge will be empty in a few hours.',setup:()=>{const s=S.stores[3];s.stock.volt=5;s.hist.volt=s.hist.volt.map((v,i)=>i<12?Math.min(24,22-Math.floor(i/3)):Math.max(5,19-Math.round((i-12)*1.2)));s.hist.volt[23]=5;s.sales.volt=s.sales.volt.map((v,i)=>i%3?1:2);S.sugs=S.sugs.filter(g=>g.s!==3);S.orders=S.orders.filter(o=>o.s!==3);S.tasks=S.tasks.filter(k=>k.s!==3);s.showing='volt';s.lastShown='volt';s.lastBanner=false;S.fxDraw=true}},
+ {v:'kaci',el:'sugEl',dur:7500,h:'Kaci drafts the fix. You approve',p:'Recommend, then Prepare, then one tap from you. A person approves every order Kaci drafts.',setup:()=>{const s=S.stores[3];S.sugs=S.sugs.filter(g=>g.s!==3);S.sugs.unshift({s:3,q:{volt:CAP-s.stock.volt},cost:(CAP-s.stock.volt)*COST,stage:'pre',conf:93,first:'volt'})},scene:[[3400,()=>tap('[data-send="0"]',()=>{const g=S.sugs.find(g=>g.s===3);if(g)send(g,false);render(true)})]]},
+ {v:'staff',sel:3,el:'phoneEl',dur:8500,h:'The store team gets one clear task',p:'The delivery lands on the staff app. One tap on Done and the fridge refills before Voltage ever ran out. That\'s a stock-out prevented.',setup:()=>{const g=S.sugs.find(g=>g.s===3);if(g)send(g,false);const o=S.orders.find(o=>o.s===3);if(o){S.orders=S.orders.filter(x=>x!==o);arrive(o)}const s=S.stores[3];s.lastShown=s.showing},scene:[[3200,()=>tap('[data-done]',()=>{const k=S.tasks.find(k=>k.s===3);if(!k)return;const s=S.stores[3];const from=Math.ceil(s.stock.volt/4);complete(k,false);s.fx={id:'volt',from};render(true);later(500,()=>follow('fridgeEl'))})]]},
+ {v:'shopper',sel:3,el:'shopPhone',dur:8000,h:'A shopper asks for what\'s missing',p:'Koud Koffie is sold out here. A shopper scans the QR code on the fridge and taps "Notify me". 12 others already asked this week. The page works in Dutch and English.',setup:()=>{const s=S.stores[3];s.stock.kof=0;s.hist.kof[23]=0;S.lang='en';S.nform=null;S.shopQ='';S.askDone=null;S.subd={};const r=S.req[3].kof;if(!r.wait){r.wait=12;r.wk=Math.max(r.wk,12)}},scene:[[1800,()=>press('[data-notify="kof"]')],[3600,()=>press('[data-nconf="kof"]')],[5800,()=>press('[data-lang="nl"]')]]},
+ {v:'shopper',sel:3,el:'shopWrap',dur:8500,h:'It\'s back in stock, and everyone sees it',p:'The restock arrives and the team refills Koud Koffie. Every shopper who asked gets a "Back in stock" email, and KAAZ sees the request was met.',setup:()=>{S.lang='en'},scene:[[1600,()=>{restockItem(3,'kof','Store team');render(true);later(700,()=>follow('mailEl'))}]]},
+ {v:'store',sel:3,chart:'cola',el:'stageEl',dur:8000,h:'Optional add-on: the ad stops itself',p:'With in-store screens, a brand\'s ad plays only where its product is in stock. Watch the last Polder Cola sell: the ad pauses itself, and the brand isn\'t charged.',setup:()=>{const s=S.stores[3];s.stock.cola=4;s.hist.cola=s.hist.cola.map((v,i)=>Math.max(4,18-Math.round(i*.6)));s.hist.cola[23]=4;s.showing='cola';s.lastShown='cola';s.lastBanner=false},scene:[[900,()=>sellOne('cola')],[1600,()=>sellOne('cola')],[2300,()=>sellOne('cola')],[3000,()=>sellOne('cola')],[3600,()=>follow('tvEl')]]},
+ {v:'ledger',el:'tbEl',dur:6000,h:'After the pilot: the money side',p:'Next come self-service ad booking on a double-entry ledger, and a login where each brand sees only its own data. Designed in from day one, built when the pilot numbers ask for it.',setup:()=>{const n=S.jrnl.length;S.camps.forEach(flush);S.flashN=S.jrnl.length-n},scene:[[3000,()=>{S.view='supplier';T.el='lockEl';render(true);const e=$('lockEl');if(e)e.scrollIntoView({block:'start',behavior:'smooth'})}]]}];
 function clearT(){T.timers.forEach(clearTimeout);T.timers=[]}
-function spot(){document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));const st=steps[T.i];const el=st&&$(st.el);if(el)el.classList.add('spot')}
+function spot(){document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));const st=steps[T.i];const el=st&&$(T.el||st.el);if(el)el.classList.add('spot')}
 function ctl(){$('tctl').innerHTML=`<button class="gh sm" id="tback" ${T.i===0?'disabled':''}>Back</button><button class="gh sm" id="tplay">${T.play?'❚❚ Pause':'▶ Play'}</button><button class="or sm" id="tnext">${T.i===steps.length-1?'Finish':'Next'}</button>`}
 function timebar(ms){const b=$('ttime');b.style.animation='none';void b.offsetWidth;b.style.animation=`fill ${ms}ms linear forwards`;b.style.animationPlayState=T.play?'running':'paused'}
-function tourGo(i){clearT();T.i=i;const st=steps[i];
+function tourGo(i){clearT();T.i=i;T.el=null;const st=steps[i];
  if(st.sel!=null)S.sel=st.sel;S.chartSku=st.chart||null;S.view=st.v;
  const first=!st.done;if(first&&st.setup)st.setup();
  render(true);if(first&&st.after)st.after();
@@ -450,14 +569,15 @@ function tourGo(i){clearT();T.i=i;const st=steps[i];
  const el=$(st.el);if(el)el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 function tourNext(){clearTimeout(T.adv);if(T.i<steps.length-1)tourGo(T.i+1);else tourFinish()}
 function tourFinish(){clearTimeout(T.adv);clearT();document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));
- $('tstep').textContent='Tour complete';$('th').textContent='That\'s Tec is King';$('tp').textContent='Our proposal builds this as a live MVP in 16 weeks across all 25 KAAZ stores. Explore the demo freely, or let\'s talk it through.';$('tbar').style.width='100%';$('ttime').style.animation='none';$('ttime').style.width='100%';
+ $('tstep').textContent='Tour complete';$('th').textContent='That\'s Tec is King';$('tp').textContent='Our proposal builds the pilot in 14 weeks: live in all 25 KAAZ stores by 16 April 2027. Explore the demo freely, or let\'s talk it through.';$('tbar').style.width='100%';$('ttime').style.animation='none';$('ttime').style.width='100%';
  $('tctl').innerHTML=`<div class="endbtns" style="width:100%"><a href="${CAL}">Book a 30-minute call</a><div class="btnrow"><button class="gh sm" id="texp" style="flex:1">Explore on my own</button><button class="gh sm" id="treplay" style="flex:1">↺ Replay tour</button></div></div>`}
 function tourPlay(){T.play=!T.play;const b=$('ttime');if(T.play){T.start=Date.now();b.style.animationPlayState='running';T.adv=setTimeout(()=>tourNext(),T.left)}else{clearTimeout(T.adv);T.left=Math.max(0,T.left-(Date.now()-T.start));b.style.animationPlayState='paused'}ctl()}
 function tourStart(){init();steps.forEach(s=>s.done=false);T.on=true;T.play=true;setRun(false);$('toasts').innerHTML='';$('tour').classList.add('on');$('ttime').style.width='';tourGo(0)}
 function tourEnd(){clearTimeout(T.adv);clearT();T.on=false;$('tour').classList.remove('on');document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));setRun(true);render(true)}
 document.addEventListener('pointerdown',()=>{S.hold=Date.now()});
-document.addEventListener('click',e=>{const el=e.target.closest('[data-view],[data-open],[data-chart],[data-sell],[data-restock],[data-prep],[data-send],[data-dis],[data-ask],[data-done],[data-fst],#bookBtn,#autoTog');if(el)act(el)});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('tr[data-open]'))act(e.target);if(T.on&&e.key==='Escape')tourEnd()});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-view],[data-open],[data-chart],[data-sell],[data-restock],[data-prep],[data-send],[data-dis],[data-ask],[data-done],[data-fst],[data-shop],[data-lang],[data-notify],[data-nconf],[data-rs],[data-so],#askBtn,#bookBtn,#autoTog');if(el)act(el)});
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.matches){if(t.matches('tr[data-open],li[data-shop]'))act(t);if(t.id==='askIn')act($('askBtn'));if(t.id==='mailIn'){const b=document.querySelector('[data-nconf]');if(b)act(b)}}if(T.on&&e.key==='Escape')tourEnd()});
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='shopQ'){S.shopQ=e.target.value;render(true)}if(id==='askIn'){S.askText=e.target.value;S.askDone=null}if(id==='mailIn')S.mail=e.target.value});
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='storeSel'){S.sel=+e.target.value;S.chartSku=null;render(true)}if(id==='fsku'){S.form.sku=e.target.value;render(true)}if(id==='fwk'){S.form.weeks=+e.target.value;render(true)}});
 $('play').addEventListener('click',()=>setRun(!S.run));
 $('speed').addEventListener('click',()=>{S.speed=S.speed===1?4:1;$('speed').textContent='Speed ×'+S.speed;loop()});
