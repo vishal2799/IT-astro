@@ -1,4 +1,5 @@
 ---
+import { slugify } from '../../utils/slug.js';
 import HowItWorks from '../../components/HowItWorks.astro';
 import { technology, testimonials } from '../../constants';
 import MainLayout from '../../layouts/MainLayout.astro';
@@ -9,7 +10,7 @@ export async function getStaticPaths() {
       .filter((t) => t.name !== tech.name)
       .slice(0, 3);
     return {
-      params: { technology: tech.name.toLowerCase().replace(/\s+/g, '-') },
+      params: { technology: slugify(tech.name)},
       props: { techData: tech, relatedTechnology },
     };
   });
@@ -65,7 +66,6 @@ const stats = [
 <MainLayout
   title={`${techData.name} | Alicorn Infotech`}
   description={techData.description}
-  canonicalUrl=`https://alicorninfotech.com/technology/${techData.name.toLowerCase().replace(/\s+/g, '-')}`
 >
   <div class='bg-gradient-to-b from-primary-50 to-white'>
     <!-- Hero Section -->
@@ -384,7 +384,7 @@ const stats = [
             <div class='grid grid-cols-1 md:grid-cols-3 gap-8'>
               {relatedTechnology.map((tech) => (
                 <a
-                  href={`/technology/${tech.name.toLowerCase().replace(/\s+/g, '-')}`}
+                  href={`/technology/${slugify(tech.name)}/`}
                   class='block group'
                 >
                   <div class='bg-white p-6 rounded-lg shadow-md transition duration-300 group-hover:shadow-xl'>

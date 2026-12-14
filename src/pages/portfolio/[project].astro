@@ -1,4 +1,5 @@
 ---
+import { slugify } from '../../utils/slug.js';
 import MainLayout from '../../layouts/MainLayout.astro';
 import { projects, testimonials } from '../../constants';
 
@@ -6,10 +7,7 @@ export async function getStaticPaths() {
   return projects.map((project) => {
     return {
       params: {
-        project: project.title
-          .toLowerCase()
-          .replace(/\s+/g, '-')
-          .replace(/[^\w-]/g, ''),
+        project: slugify(project.title),
       },
       props: { project },
     };
@@ -21,7 +19,6 @@ const { project } = Astro.props;
 <MainLayout
   title={`${project.title} | Alicorn Infotech`}
   description={project.description}
-  canonicalUrl=`https://alicorninfotech.com/projects/${project.title.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '')}`
 >
   <main class='bg-white'>
     <!-- Hero Section -->

@@ -1,0 +1,125 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/services/uiux-design--development",
+      "destination": "/services/ui-ux-design-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/uiux-design--development/",
+      "destination": "/services/ui-ux-design-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/automation--testing",
+      "destination": "/services/automation-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/services/automation--testing/",
+      "destination": "/services/automation-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/services/web--mobile-development",
+      "destination": "/services/web-mobile-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/web--mobile-development/",
+      "destination": "/services/web-mobile-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/enterprise-tools--platforms",
+      "destination": "/services/enterprise-tools-platforms/",
+      "permanent": true
+    },
+    {
+      "source": "/services/enterprise-tools--platforms/",
+      "destination": "/services/enterprise-tools-platforms/",
+      "permanent": true
+    },
+    {
+      "source": "/services/seo--digital-visibility",
+      "destination": "/services/seo-digital-visibility/",
+      "permanent": true
+    },
+    {
+      "source": "/services/seo--digital-visibility/",
+      "destination": "/services/seo-digital-visibility/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/complaint-management-system--nama-supply",
+      "destination": "/portfolio/complaint-management-system-nama-supply/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/complaint-management-system--nama-supply/",
+      "destination": "/portfolio/complaint-management-system-nama-supply/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/paynest-unified-bbps--aeps-fintech-platform",
+      "destination": "/portfolio/paynest-unified-bbps-aeps-fintech-platform/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/paynest-unified-bbps--aeps-fintech-platform/",
+      "destination": "/portfolio/paynest-unified-bbps-aeps-fintech-platform/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/fitlife-native-ios--android-fitness-app",
+      "destination": "/portfolio/fitlife-native-ios-android-fitness-app/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/fitlife-native-ios--android-fitness-app/",
+      "destination": "/portfolio/fitlife-native-ios-android-fitness-app/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/orion-saas-dashboard-redesign--design-system",
+      "destination": "/portfolio/orion-saas-dashboard-redesign-design-system/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/orion-saas-dashboard-redesign--design-system/",
+      "destination": "/portfolio/orion-saas-dashboard-redesign-design-system/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/flowcore-cicd-platform-modernisation",
+      "destination": "/portfolio/flowcore-ci-cd-platform-modernisation/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/flowcore-cicd-platform-modernisation/",
+      "destination": "/portfolio/flowcore-ci-cd-platform-modernisation/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/visualflow-ai-image-generation--brand-asset-platform",
+      "destination": "/portfolio/visualflow-ai-image-generation-brand-asset-platform/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/visualflow-ai-image-generation--brand-asset-platform/",
+      "destination": "/portfolio/visualflow-ai-image-generation-brand-asset-platform/",
+      "permanent": true
+    },
+    {
+      "source": "/technology/cms-&-ecommerce-development",
+      "destination": "/technology/cms-ecommerce-development/",
+      "permanent": true
+    },
+    {
+      "source": "/technology/cms-&-ecommerce-development/",
+      "destination": "/technology/cms-ecommerce-development/",
+      "permanent": true
+    }
+  ]
+}

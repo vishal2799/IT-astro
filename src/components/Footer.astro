@@ -1,4 +1,5 @@
 ---
+import { slugify } from '../utils/slug.js';
 import { Icon } from 'astro-icon/components';
 import { services, solutions, technology } from '../constants';
 
@@ -6,20 +7,17 @@ const currentYear = new Date().getFullYear();
 
 const serviceLinks = services.map((service) => ({
   label: service.title,
-  href: `/services/${service.title
-    .toLowerCase()
-    .replace(/\s+/g, '-')
-    .replace(/[^\w-]/g, '')}`,
+  href: `/services/${slugify(service.title)}/`,
 }));
 
 const techLinks = technology.map((tech) => ({
   label: tech.name,
-  href: `/technology/${tech.name.toLowerCase().replace(/\s+/g, '-')}`,
+  href: `/technology/${slugify(tech.name)}/`,
 }));
 
 const solLinks = solutions.map((sol) => ({
   label: sol.name,
-  href: `/solutions/${sol.name.toLowerCase().replace(/\s+/g, '-')}`,
+  href: `/solutions/${slugify(sol.name)}/`,
 }));
 
 const sections = [

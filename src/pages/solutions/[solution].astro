@@ -1,4 +1,5 @@
 ---
+import { slugify } from '../../utils/slug.js';
 import MainLayout from '../../layouts/MainLayout.astro';
 import { solutions, testimonials } from '../../constants';
 import { Icon } from 'astro-icon/components';
@@ -21,7 +22,7 @@ export async function getStaticPaths() {
       .filter((s) => s.name !== solution.name)
       .slice(0, 3);
     return {
-      params: { solution: solution.name.toLowerCase().replace(/\s+/g, '-') },
+      params: { solution: slugify(solution.name)},
       props: { financeData: solution, relatedSolutions },
     };
   });
@@ -32,7 +33,6 @@ const { financeData, relatedSolutions } = Astro.props;
 <MainLayout
   title={`${financeData.name} | Alicorn Infotech`}
   description={financeData.description}
-  canonicalUrl=`https://alicorninfotech.com/solutions/${financeData.name.toLowerCase().replace(/\s+/g, '-')}`
 >
   <main class='bg-white'>
     <!-- Hero Section -->
@@ -328,7 +328,7 @@ const { financeData, relatedSolutions } = Astro.props;
             <div class='grid grid-cols-1 md:grid-cols-3 gap-8'>
               {relatedSolutions.map((tech) => (
                 <a
-                  href={`/solutions/${tech.name.toLowerCase().replace(/\s+/g, '-')}`}
+                  href={`/solutions/${slugify(tech.name)}/`}
                   class='block group'
                 >
                   <div class='bg-white p-6 rounded-lg shadow-md transition duration-300 group-hover:shadow-xl'>

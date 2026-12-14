@@ -1,4 +1,5 @@
 ---
+import { slugify } from '../utils/slug.js';
 import { Icon } from 'astro-icon/components';
 import MegaMenuCTA from './MegaMenuCTA.astro';
 import { services, solutions, technology } from '../constants';
@@ -7,44 +8,38 @@ import { services, solutions, technology } from '../constants';
 
 const techCol1 = technology.map((tech, index) => ({
   label: tech.name,
-  href: `/technology/${tech.name.toLowerCase().replace(/\s+/g, '-')}`,
+  href: `/technology/${slugify(tech.name)}/`,
   id: tech.name
 }));
 
 const techCol2 = technology.map((tech, index) => ({
   label: tech.name,
   desc: tech.tagline,
-  href: `/technology/${tech.name.toLowerCase().replace(/\s+/g, '-')}`,
+  href: `/technology/${slugify(tech.name)}/`,
   image: tech.image,
 }));
 
 const solCol1 = solutions.map((sol, index) => ({
   label: sol.name,
-  href: `/solutions/${sol.name.toLowerCase().replace(/\s+/g, '-')}`,
+  href: `/solutions/${slugify(sol.name)}/`,
 }));
 
 const solCol2 = solutions.map((sol, index) => ({
   label: sol.name,
   desc: sol.tagline,
-  href: `/solutions/${sol.name.toLowerCase().replace(/\s+/g, '-')}`,
+  href: `/solutions/${slugify(sol.name)}/`,
   image: sol.heroImage,
 }));
 
 const serviceCol1 = services.map((service, index) => ({
   label: service.title,
-  href: `/services/${service.title
-    .toLowerCase()
-    .replace(/\s+/g, '-') // Replace spaces with hyphens
-    .replace(/[^\w-]/g, '')}`,
+  href: `/services/${slugify(service.title)}/`,
 }));
 
 const serviceCol2 = services.map((service, index) => ({
   label: service.title,
   desc: service.description,
-  href: `/services/${service.title
-    .toLowerCase()
-    .replace(/\s+/g, '-') // Replace spaces with hyphens
-    .replace(/[^\w-]/g, '')}`,
+  href: `/services/${slugify(service.title)}/`,
   image: service.heroImage,
 }));
 

@@ -1,4 +1,5 @@
 ---
+import { slugify } from '../../utils/slug.js';
 import MainLayout from '../../layouts/MainLayout.astro';
 import { services } from '../../constants';
 import { Image } from 'astro:assets';
@@ -10,10 +11,7 @@ export async function getStaticPaths() {
       .slice(0, 3);
     return {
       params: {
-        service: service.title
-          .toLowerCase()
-          .replace(/\s+/g, '-')
-          .replace(/[^\w-]/g, ''),
+        service: slugify(service.title),
       },
       props: { serviceData: service, relatedServices },
     };
@@ -25,10 +23,6 @@ const { serviceData, relatedServices } = Astro.props;
 <MainLayout
   title={`${serviceData.title} | Alicorn Infotech`}
   description={serviceData.description}
-  canonicalUrl=`https://alicorninfotech.com/services/${serviceData.title
-    .toLowerCase()
-    .replace(/\s+/g, '-')
-    .replace(/[^\w-]/g, '')}`
 >
   <div class='bg-gradient-to-b from-primary-50 to-white'>
     <!-- Hero Section -->
@@ -245,10 +239,7 @@ const { serviceData, relatedServices } = Astro.props;
             <div class='grid grid-cols-1 md:grid-cols-3 gap-8'>
               {relatedServices.map((service) => (
                 <a
-                  href={`/services/${service.title
-                    .toLowerCase()
-                    .replace(/\s+/g, '-')
-                    .replace(/[^\w-]/g, '')}`}
+                  href={`/services/${slugify(service.title)}/`}
                   class='block group'
                 >
                   <div class='bg-white p-6 rounded-lg shadow-md transition duration-300 group-hover:shadow-xl'>

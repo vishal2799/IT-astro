@@ -1,4 +1,5 @@
 ---
+import { slugify } from '../../utils/slug.js';
 import { solutions } from '../../constants';
 import MainLayout from '../../layouts/MainLayout.astro';
 
@@ -57,7 +58,6 @@ const stats = [
 <MainLayout
   title='Our Solutions | Alicorn Infotech'
   description='Explore our range of innovative IT solutions designed to transform your business.'
-  canonicalUrl='https://alicorninfotech.com/solutions'
 >
   <main class='bg-white'>
     <!-- Hero Section -->
@@ -102,7 +102,7 @@ const stats = [
                 </p>
                 <p class='text-gray-600 mb-6'>{solution.description}</p>
                 <a
-                  href={`/solutions/${solution.name.toLowerCase().replace(/\s+/g, '-')}`}
+                  href={`/solutions/${slugify(solution.name)}/`}
                   class='inline-block bg-primary hover:bg-primary/90 text-white font-bold py-2 px-6 rounded-lg transition duration-300'
                 >
                   Learn More

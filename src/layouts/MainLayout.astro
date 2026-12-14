@@ -8,11 +8,38 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import "aos/dist/aos.css"; // AOS styles
 
-const {
-  title,
-  description,
-  canonicalUrl = 'https://alicorninfotech.com/',
-} = Astro.props;
+const { title, description, noindex = false } = Astro.props;
+
+// Every page's real address, always on www and always ending in "/",
+// matching the sitemap and Vercel's trailing-slash redirect.
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalUrl = new URL(path, Astro.site).href;
+
+// Tells Google who we are, where we are and what we offer.
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': 'https://www.alicorninfotech.com/#business',
+  name: 'Alicorn Infotech',
+  url: 'https://www.alicorninfotech.com/',
+  logo: 'https://www.alicorninfotech.com/Logo.png',
+  image: 'https://www.alicorninfotech.com/og-image.png',
+  description:
+    'Website design and development, SEO, AI integration and business automation for startups and local businesses.',
+  telephone: '+91-8178888565',
+  email: 'contact@alicorninfotech.com',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Kumar Cerebrum Complex, B4, Cybage Tower Rd, Marigold complex, Kalyani Nagar',
+    addressLocality: 'Pune',
+    addressRegion: 'Maharashtra',
+    postalCode: '411014',
+    addressCountry: 'IN',
+  },
+  areaServed: ['IN', 'US', 'GB', 'AU'],
+  priceRange: '₹₹',
+  sameAs: ['https://www.linkedin.com/company/alicorn-infotech/'],
+};
 ---
 
 <!doctype html>
@@ -45,8 +72,11 @@ const {
       content='Ch2pRecH9_Sm3C5qJl3GSTyC7jVxLcrRnRHbMOX-Nqg'
     /> -->
     <link rel='sitemap' href='/sitemap-index.xml' />
-    <!-- Add Canonical Tag -->
     <link rel='canonical' href={canonicalUrl} />
+    {noindex && <meta name='robots' content='noindex' />}
+    <script type='application/ld+json' set:html={JSON.stringify(business)} />
+    <!-- Vercel Web Analytics: counts visits once Analytics is enabled in the Vercel project -->
+    <script defer src='/_vercel/insights/script.js'></script>
   </head>
   <body class='font-poppins'>
     <Header />
