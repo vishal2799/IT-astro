@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tec is King · Live demo by Alicorn Infotech</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#10182b;--ink2:#1b2438;--ink3:#2b3550;--or:#ff6a13;--or2:#c94a05;--bg:#f6f4f0;--card:#ffffff;--line:#e7e3dc;--soft:#5a6377;--red:#c62828;--ok:#16794a}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink)}
+body{font:14.5px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.15}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;min-height:38px;padding:0 14px;font-weight:600;background:var(--ink);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+button.or{background:var(--or);color:var(--ink)}
+button.gh{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button.sm{min-height:32px;padding:0 10px;font-size:13px}
+button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
+nav{background:var(--ink);color:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.logo{display:flex;gap:10px;align-items:center;padding:0 6px 16px}
+.logo i{width:34px;height:34px;border-radius:9px;background:var(--or);display:grid;place-items:center;font:800 18px "Inter Tight";color:var(--ink);font-style:normal}
+.logo b{font:800 17px "Inter Tight";display:block}
+.logo small{color:#9aa3b8;font-size:12px}
+.tenant{background:var(--ink2);border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:13px;color:#c8ccd5}
+.tenant b{color:#fff;display:block}
+#navbtns{display:contents}
+nav button{background:transparent;color:#c8ccd5;display:flex;gap:10px;align-items:center;font-weight:500;width:100%;text-align:left}
+nav button svg{width:18px;height:18px;flex:none}
+nav button[aria-current=page]{background:var(--ink3);color:#fff;font-weight:600}
+nav .sp{flex:1}
+nav .tag{font-size:12px;color:#ffd2b8;background:var(--ink3);border-radius:8px;padding:8px 10px;line-height:1.4}
+main{display:flex;flex-direction:column;min-height:100vh}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 24px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top h1{font-size:20px}
+.top .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.clock{font:700 15px "Inter Tight";background:var(--bg);border-radius:8px;padding:8px 12px;white-space:nowrap}
+.view{padding:20px 24px 140px;display:grid;gap:18px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:16px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.card h3 small{font:500 12.5px Inter;color:var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi b{display:block;font:800 26px/1.1 "Inter Tight"}
+.kpi span{font-size:13px;color:var(--soft)}
+.kpi.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kpi.hot b{color:var(--or)}
+.kpi.hot span{color:#c8ccd5}
+.g2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12.5px;color:var(--soft);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#faf8f5}
+.scroll{overflow-x:auto}
+.mini{display:flex;gap:4px;align-items:flex-end;height:28px}
+.mini i{width:12px;border-radius:3px 3px 0 0;background:var(--c);display:block;min-height:2px}
+.mini i.z{background:transparent;border:1.5px dashed var(--red);height:26px!important}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:3px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.chip:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.chip.play{background:#fff1e8;color:var(--or2)}
+.chip.stop{background:#fdecec;color:var(--red)}
+.chip.house{background:#eef0f4;color:var(--soft)}
+.chip.ok{background:#e7f4ec;color:var(--ok)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.storehead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.storehead select{min-height:40px;border-radius:8px;border:1px solid var(--line);padding:0 12px;font-size:16px;font-weight:600;background:#fff}
+.stage{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
+.fridge{background:linear-gradient(90deg,#fff,#eeebe6);border-radius:18px;padding:12px 12px 16px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(16,24,43,.08)}
+.fridge .head{height:22px;border-radius:8px;background:var(--ink);color:#fff;font:700 11px Inter;display:flex;align-items:center;justify-content:center;letter-spacing:.06em;margin-bottom:10px;white-space:nowrap;overflow:hidden}
+.glass{background:linear-gradient(160deg,#22304d,#141c2e);border-radius:10px;padding:10px 10px 4px;position:relative;overflow:hidden}
+.glass:after{content:"";position:absolute;inset:0 60% 0 0;background:linear-gradient(90deg,rgba(255,255,255,.07),transparent);pointer-events:none}
+.shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;align-items:end;padding:6px 2px 4px;border-bottom:4px solid #3c4864;margin-bottom:8px;min-height:64px}
+.shelf svg{width:100%;height:auto;display:block}
+.slbl{display:flex;justify-content:space-between;font-size:11.5px;color:#c8ccd5;margin:-4px 2px 8px;gap:6px}
+.slbl b{color:#fff}
+.slbl .low{color:#ff9b9b;font-weight:700}
+.tv{background:#0c121f;border-radius:14px;padding:10px;box-shadow:0 14px 34px rgba(16,24,43,.18)}
+.tv .scr{aspect-ratio:16/9;border-radius:6px;overflow:hidden;position:relative;container-type:inline-size}
+.tv .meta{display:flex;justify-content:space-between;color:#9aa3b8;font-size:12px;padding:8px 4px 0;gap:8px;flex-wrap:wrap}
+.ad{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;padding:6% 7%;color:#fff}
+.ad h2{font-size:7.2cqw;font-weight:800;line-height:1;letter-spacing:-.03em}
+.ad p{margin:.7em 0 0;font-weight:600;opacity:.92;font-size:2.6cqw}
+.ad .spon{position:absolute;left:4%;top:6%;font-size:max(10px,1.9cqw);font-weight:700;background:rgba(0,0,0,.25);border-radius:10px;padding:2px 8px}
+.ad .pk{height:84%;justify-self:center;display:flex;align-items:center}
+.ad .pk svg{height:100%;width:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
+.hcont{background:repeating-linear-gradient(135deg,#1b2438 0 22px,#18203a 22px 44px);color:#c8ccd5;display:grid;place-items:center;text-align:center;position:absolute;inset:0;padding:6%;font-size:2.6cqw}
+.hcont b{font:800 5.4cqw "Inter Tight";color:#fff;display:block}
+.swap{position:absolute;left:0;right:0;bottom:0;background:rgba(198,40,40,.94);color:#fff;font-size:max(11px,2.2cqw);font-weight:600;padding:1.4cqw 2.4cqw}
+.chart{width:100%;height:150px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--soft);margin-top:8px;align-items:center}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.tier{display:inline-block;font:700 11px Inter;border-radius:6px;padding:3px 7px;letter-spacing:.04em}
+.t-rec{background:#eef0f4;color:var(--ink)}
+.t-pre{background:#fff1e8;color:var(--or2)}
+.t-exe{background:#e7f4ec;color:var(--ok)}
+.sug{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;background:#fff}
+.sug p{margin:0}
+.sug .conf{font-size:12.5px;color:var(--soft)}
+.po{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:13px}
+.po div{display:flex;justify-content:space-between;gap:8px}
+.switch{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px}
+.switch p{margin:2px 0 0;color:#c8ccd5;font-size:13px}
+.tog{width:52px;height:30px;border-radius:15px;background:var(--ink3);position:relative;flex:none;padding:0;min-height:30px}
+.tog:after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.tog[aria-checked=true]{background:var(--or)}
+.tog[aria-checked=true]:after{left:26px}
+.chat{display:grid;gap:10px;max-height:340px;overflow:auto;padding-right:4px}
+.msg{border-radius:12px;padding:10px 12px;max-width:92%;font-size:14px}
+.msg.me{background:var(--ink);color:#fff;justify-self:end}
+.msg.k{background:var(--bg)}
+.ask{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.camp{display:grid;gap:10px}
+.camp h3{margin:0}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.form{display:grid;gap:12px}
+.form label{font-size:13px;color:var(--soft);display:grid;gap:4px}
+.form select{min-height:40px;border-radius:8px;border:1px solid var(--line);padding:0 10px;font-size:16px;background:#fff}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.checks label{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:14px}
+.checks input{width:18px;height:18px;accent-color:var(--or)}
+.big{font:800 24px "Inter Tight"}
+.bal{font-size:13px;font-weight:700;color:var(--ok);background:#e7f4ec;border-radius:8px;padding:8px 12px;display:inline-block}
+.je td{font-size:13.5px}
+.je tr.desc td{background:#faf8f5;font-weight:600;font-size:13px;border-bottom:0}
+.je td.acct{padding-left:22px}
+.je td.cr{padding-left:44px}
+.lock{background:#eef0f4;border-radius:12px;padding:14px 16px;font-size:14px;color:var(--soft)}
+.lock b{color:var(--ink)}
+.feed{list-style:none;margin:0;padding:0;font-size:13px;max-height:330px;overflow:auto}
+.feed li{padding:8px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.feed time{color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--soft);margin:0}
+.tour{position:fixed;right:20px;bottom:20px;width:min(400px,calc(100% - 24px));background:var(--ink);color:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:50;display:none}
+.tour.on{display:block}
+.tour .st{font-size:12px;color:#ffd2b8;font-weight:700}
+.tour h4{font-size:19px;margin:4px 0 6px}
+.tour p{margin:0 0 14px;color:#d6d9e0}
+.tour .btnrow{justify-content:space-between}
+.tour .bar{background:var(--ink3);margin-bottom:12px;height:5px}
+.tour .bar i{background:var(--or)}
+.tour .tx{position:absolute;top:8px;right:8px;background:transparent;color:#9aa3b8;min-height:32px;padding:0 10px;font-size:16px}
+.tour .bar{margin-right:30px}
+.tour .tt{height:3px;background:var(--ink3);border-radius:2px;overflow:hidden;margin:-4px 0 14px}
+.tour .tt i{display:block;height:100%;background:#ffd2b8;width:0}
+.tour .endbtns{display:grid;gap:8px}
+.tour .endbtns a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;background:var(--or);color:var(--ink);font-weight:700;text-decoration:none}
+@keyframes fill{from{width:0}to{width:100%}}
+@keyframes fadeout{to{opacity:0;transform:translateY(-16px) scale(.7)}}
+@keyframes drop{from{opacity:0;transform:translateY(-46px)}to{opacity:1;transform:none}}
+@keyframes swapin{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:none}}
+@keyframes slideup{from{transform:translateY(100%)}to{transform:none}}
+@keyframes tap{0%{box-shadow:0 0 0 0 rgba(255,106,19,.75);transform:scale(.95)}100%{box-shadow:0 0 0 22px rgba(255,106,19,0);transform:none}}
+@keyframes bump{40%{transform:scale(1.07)}}
+@keyframes flash{from{background:#ffe3d1}to{background:transparent}}
+@keyframes popin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.shelf .out{animation:fadeout .5s ease forwards}
+.shelf .in{animation:drop .55s cubic-bezier(.2,.8,.3,1.25) both}
+.swapin{animation:swapin .75s ease both}
+.swap.new{animation:slideup .5s ease both}
+.tapped{animation:tap .7s ease}
+.bump{animation:bump .6s ease}
+.flash td{animation:flash 2.4s ease}
+.popin{animation:popin .45s ease both}
+.chart .hist{stroke-dasharray:100}
+.chart.draw .hist{animation:draw 1.4s ease both}
+.chart.draw .fcst{animation:fadein .5s 1.3s both}
+.toasts{position:fixed;left:252px;bottom:20px;display:grid;gap:8px;z-index:40;width:min(320px,calc(100% - 24px));pointer-events:none}
+.toast{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 12px;font-size:13px;box-shadow:0 8px 20px rgba(16,24,43,.1);animation:popin .3s ease both;transition:opacity .4s}
+.spot{scroll-margin-top:90px}
+#tvEl,#fridgeEl{scroll-margin-top:72px}
+.spot{outline:3px solid var(--or);outline-offset:4px;border-radius:14px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{outline-color:rgba(255,106,19,.3)}}
+.welcome{position:fixed;inset:0;background:rgba(16,24,43,.62);display:grid;place-items:center;z-index:60;padding:16px}
+.welcome[hidden]{display:none}
+.wcard{background:#fff;border-radius:22px;max-width:560px;width:100%;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.wcard .lg{width:48px;height:48px;border-radius:12px;background:var(--or);display:grid;place-items:center;font:800 24px "Inter Tight";margin-bottom:18px}
+.wcard h2{font-size:clamp(26px,4vw,34px);margin-bottom:10px}
+.wcard p{margin:0 0 20px;color:var(--soft);font-size:15.5px}
+.wcard .btnrow button{min-height:48px;font-size:15px}
+.wcard .fine{font-size:12.5px;color:var(--soft);margin:18px 0 0}
+.staffwrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}
+.phone{background:#0c121f;border-radius:44px;padding:12px;box-shadow:0 24px 50px rgba(16,24,43,.25);width:100%;max-width:360px}
+.pscr{background:#f6f4f0;border-radius:34px;overflow:hidden;min-height:640px;display:flex;flex-direction:column;position:relative}
+.notch{width:110px;height:26px;background:#0c121f;border-radius:0 0 16px 16px;margin:0 auto;position:relative;z-index:1}
+.phead{background:var(--or);padding:14px 18px 16px;margin-top:-26px;padding-top:36px}
+.phead b{font:800 19px "Inter Tight";display:block}
+.phead span{font-size:13px;font-weight:600}
+.pbody{padding:14px;display:grid;gap:12px;flex:1;align-content:start}
+.pbody h4{font-size:13px;color:var(--soft);font-family:Inter;font-weight:700;letter-spacing:.02em;margin:4px 2px 0}
+.task{background:#fff;border-radius:16px;padding:14px;border:1px solid var(--line);display:grid;gap:10px}
+.task.hot{border:2px solid var(--or)}
+.task p{margin:0;font-size:14px}
+.task .t1{font:700 16px "Inter Tight"}
+.task button{min-height:50px;font-size:16px;border-radius:12px}
+.prow{display:flex;justify-content:space-between;gap:8px;background:#fff;border-radius:12px;padding:10px 12px;font-size:13.5px;border:1px solid var(--line)}
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line);font-size:11.5px;text-align:center;color:var(--soft);padding:8px 0 14px}
+.ptabs b{color:var(--or2)}
+.done{background:#e7f4ec;color:var(--ok);border-radius:16px;padding:16px;text-align:center;font-weight:600}
+@media(max-width:1100px){.staffwrap{grid-template-columns:minmax(0,360px) minmax(0,1fr)}.staffwrap .why{grid-column:1/-1}}
+@media(max-width:700px){.staffwrap{grid-template-columns:minmax(0,1fr)}.staffwrap .fridge{max-width:360px}}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.stage{grid-template-columns:minmax(0,1fr)}.stage .fridge{max-width:340px}}
+@media(max-width:860px){.tour{left:10px;right:10px;width:auto;bottom:10px;padding:14px 16px}.tour h4{font-size:17px}.tour p{font-size:14px;margin-bottom:10px}.toasts{left:12px;bottom:12px}.app{grid-template-columns:minmax(0,1fr)}nav{position:sticky;top:0;height:auto;flex-direction:row;overflow-x:auto;padding:8px 10px;gap:4px;z-index:20}.logo,.tenant,nav .sp,nav .tag{display:none}nav button{width:auto;flex:none;padding:0 12px}.top{position:static;padding:12px 16px}.view{padding:16px 14px 220px}}
+@media(max-width:520px){.kpis{gap:10px}.kpi{padding:12px}.kpi b{font-size:21px}.storehead .btnrow button{flex:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav aria-label="Sections">
+<div class="logo"><i>K</i><div><b>Tec is King</b><small>Retail operating system</small></div></div>
+<div class="tenant">Tenant<b>KAAZ · 6 stores</b></div>
+<div id="navbtns"></div>
+<div class="sp"></div>
+<div class="tag">Concept demo by Alicorn Infotech. Stores, brands and money are example data.</div>
+</nav>
+<main>
+<div class="top"><h1 id="vtitle">Overview</h1>
+<div class="ctl"><span class="clock" id="clock">Mon 08:00</span><button class="gh sm" id="play" aria-pressed="true">Pause</button><button class="gh sm" id="speed">Speed ×1</button><button class="gh sm" id="reset">Reset</button><button class="or" id="tourbtn">▶ 60-second tour</button></div>
+</div>
+<div class="view" id="view"></div>
+</main>
+</div>
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wtitle"><div class="wcard"><div class="lg">K</div><h2 id="wtitle">Tec is King, built for KAAZ</h2><p>A working concept of the MVP in our proposal: six example stores, live fridges, in-store screens that pause ads when a product sells out, a staff app, and Kaci, your AI assistant.</p><div class="btnrow"><button class="or" id="wtour">▶ Play the 60-second tour</button><button class="gh" id="wexp">Explore on my own</button></div><p class="fine">Concept demo by Alicorn Infotech. All stores, brands and money are example data.</p></div></div>
+<div class="tour" id="tour" role="dialog" aria-live="polite" aria-label="Guided tour"><button class="tx" id="texit" aria-label="Exit tour">✕</button><div class="bar"><i id="tbar"></i></div><div class="st" id="tstep"></div><h4 id="th"></h4><p id="tp"></p><div class="tt"><i id="ttime"></i></div><div class="btnrow" id="tctl"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const eur=v=>'€'+(Math.round(v*100)/100).toLocaleString('en-IE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const RATE=50/168, CAP=24, COST=0.9;
+const SKUS=[
+ {id:'volt',name:'Voltage Energy',short:'Voltage',color:'#ff6a13',dark:'#b8430a',shape:'can',line:'Ice-cold. Right here.',sub:'In the fridge, two steps away'},
+ {id:'cola',name:'Polder Cola',short:'Polder',color:'#d62839',dark:'#8f1826',shape:'can',line:'Dutch cola, done right.',sub:'Chilled in this store'},
+ {id:'water',name:'Duinwater',short:'Duin',color:'#2a7de1',dark:'#174f96',shape:'bottle',line:'Still water from the dunes.',sub:'Grab one on your way out'},
+ {id:'kof',name:'Koud Koffie',short:'Koffie',color:'#8a5532',dark:'#4f2f1b',shape:'can',line:'Your iced coffee fix.',sub:'Cold brew, in stock now'}];
+const STORES=[['Amsterdam Centraal',1.3],['Amsterdam Zuid',.9],['Rotterdam Blaak',1],['Utrecht Neude',1.1],['Den Haag HS',.8],['Eindhoven Station',.7]];
+const ICON={overview:'<path d="M3 13h7V3H3zm11 8h7V11h-7zM3 21h7v-6H3zm11-10h7V3h-7z"/>',store:'<path d="M4 4h16v4H4zm1 4h14v12H5zm4 4h6v8H9z"/>',media:'<path d="M3 5h18v12H3zm6 16h6m-3-4v4"/>',kaci:'<path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/>',ledger:'<path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/>',staff:'<path d="M7 2h10v20H7zM11 18h2"/>',supplier:'<path d="M12 12a4 4 0 100-8 4 4 0 000 8zm-8 9a8 8 0 0116 0"/>'};
+const VIEWS=[['overview','Overview'],['store','Store'],['media','Retail media'],['kaci','Kaci'],['staff','Staff app'],['ledger','Ledger'],['supplier','Supplier view']];
+
+let rng;
+const seed=s=>{rng=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+let S;
+const sku=id=>SKUS.find(k=>k.id===id);
+const time=t=>{const h=8+t;return DAYS[Math.floor(h/24)%7]+' '+String(h%24).padStart(2,'0')+':00'};
+const log=m=>{S.feed.unshift({t:S.t,m});S.feed.length=Math.min(S.feed.length,60)};
+const post=(desc,lines)=>{S.jrnl.unshift({t:S.t,desc,lines})};
+const rate=(s,id)=>Math.max(s.sales[id].reduce((x,y)=>x+y,0)/s.sales[id].length,.05);
+const runout=(s,id)=>s.stock[id]/rate(s,id);
+const hourMul=h=>h<7||h>=23?.08:h<10?1.5:(h>=12&&h<14)?1.6:(h>=16&&h<19)?1.7:1;
+const liveCamps=si=>S.camps.filter(c=>{const j=c.stores.indexOf(si);return j>=0&&c.hrs[j]>0});
+
+function fresh(){
+ seed(7);
+ const st=STORES.map(([n,m],i)=>({n,m,stock:{volt:[16,13,11,14,18,15][i],cola:[20,12,16,18,9,17][i],water:[22,24,15,20,21,13][i],kof:[11,14,17,10,12,9][i]},sold:{volt:0,cola:0,water:0,kof:0},hist:{},sales:{},adIdx:0,showing:null}));
+ st.forEach(s=>SKUS.forEach(k=>{s.hist[k.id]=Array(24).fill(s.stock[k.id]);s.sales[k.id]=Array(12).fill(0)}));
+ return{t:0,run:true,speed:1,view:'overview',sel:3,chartSku:null,stores:st,orders:[],sugs:[],dismiss:{},auto:false,
+  camps:[{id:'C-201',sku:'volt',stores:[0,1,2,3,4,5],hrs:Array(6).fill(168),paid:300,deliv:0,cred:0,pdv:0,pcr:0},
+         {id:'C-202',sku:'cola',stores:[0,2,3,5],hrs:Array(4).fill(168),paid:200,deliv:0,cred:0,pdv:0,pcr:0}],
+  jrnl:[],feed:[],chat:[{k:1,m:'Hoi! I watch stock, screens and money across all 6 KAAZ stores. Ask me anything below.'}],
+  form:{sku:'kof',weeks:2,stores:[0,1,2,3,4,5]},seq:1042,prevented:0,hold:0,tasks:[]};
+}
+function init(){
+ S=fresh();
+ S.camps.forEach(c=>post('Brand payment received: '+sku(c.sku).name+' '+c.id,[['Stripe balance',c.paid,0],['Brand prepayments',0,c.paid]]));
+ for(let i=0;i<30;i++)step(true);
+ S.feed=[];log('2 campaigns live on 6 screens. Kaci is watching 24 products');S.stores.forEach((x,si)=>liveCamps(si).forEach(c=>{if(x.stock[c.sku]===0)log(sku(c.sku).name+' sold out at '+x.n+'. Screen switched to '+(x.showing?sku(x.showing).short:'house content')+', brand not charged')}));think();S.sugs.forEach(g=>log('Kaci recommends a restock for '+S.stores[g.s].n));
+}
+function step(silent){
+ S.t++;const h=(8+S.t)%24;const ev=[];
+ S.stores.forEach((s,si)=>SKUS.forEach(k=>{
+  const base={volt:.2,cola:.17,water:.15,kof:.1}[k.id]*s.m*hourMul(h)*(si===3&&k.id==='volt'?1.5:1);
+  let q=0;if(rng()<base)q++;if(rng()<base*.35)q++;q=Math.min(q,s.stock[k.id]);
+  s.stock[k.id]-=q;s.sold[k.id]+=q;s.sales[k.id].push(q);s.sales[k.id].shift();s.hist[k.id].push(s.stock[k.id]);s.hist[k.id].shift();
+  if(q&&s.stock[k.id]===0&&!silent)log(k.name+' sold out at '+s.n);
+  if(q&&!silent)ev.push([s.n+' · '+k.name+' sold',k.color]);
+ }));
+ S.stores.forEach((s,si)=>{
+  const live=liveCamps(si),ok=live.filter(c=>s.stock[c.sku]>0),prev=s.showing;
+  s.showing=ok.length?ok[(s.adIdx++)%ok.length].sku:null;
+  live.forEach(c=>{const j=c.stores.indexOf(si);c.hrs[j]--;if(s.stock[c.sku]>0){c.deliv+=RATE;c.pdv+=RATE}else{c.cred+=RATE;c.pcr+=RATE}});
+  if(!silent&&prev&&s.stock[prev]===0)log(s.n+' screen: '+sku(prev).short+' ad paused, out of stock. Now showing '+(s.showing?sku(s.showing).short:'house content'));
+ });
+ if(S.t%6===0)S.camps.forEach(flush);
+ if(!silent&&!T.on&&S.speed===1&&ev.length)toast(...ev[Math.floor(rng()*ev.length)]);
+ S.orders.forEach(o=>{o.eta--;if(o.eta<=0)arrive(o)});S.tasks.forEach(k=>{k.age++;if(k.age>=6)complete(k,true)});S.tasks=S.tasks.filter(k=>!k.gone);
+ S.orders=S.orders.filter(o=>o.eta>0);
+ if(!silent)think();
+}
+function toast(m,c){const box=$('toasts');const d=document.createElement('div');d.className='toast';d.style.setProperty('--c',c||'#ff6a13');d.textContent=m;box.appendChild(d);while(box.children.length>3)box.firstChild.remove();setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),450)},2600)}
+function arrive(o){S.tasks.push({s:o.s,q:o.q,id:o.id,age:0});o.eta=0;log(o.id+' arrived at '+S.stores[o.s].n+'. Task sent to the store team')}
+function complete(k,auto){const s=S.stores[k.s];let z=false;Object.entries(k.q).forEach(([id,q])=>{if(s.stock[id]===0)z=true;else S.prevented++;s.stock[id]=Math.min(CAP,s.stock[id]+q);s.hist[id][s.hist[id].length-1]=s.stock[id]});k.gone=true;S.tasks=S.tasks.filter(x=>!x.gone);refreshScreen(s);if(s.stock[s.showing]===undefined)refreshScreen(s);const live=liveCamps(k.s).filter(c=>s.stock[c.sku]>0);if(z&&live.length)s.showing=live[0].sku;log((auto?'Store team':'You (staff app)')+' put away '+k.id+' at '+s.n+(z?'. Fridge full, paused ad back on':''))}
+function flush(c){const k=sku(c.sku).name;
+ if(c.pdv>0)post('Ad time delivered: '+k+' '+c.id,[['Brand prepayments',c.pdv,0],['Platform revenue (20%)',0,c.pdv*.2],['Agency payable (80%)',0,c.pdv*.8]]);
+ if(c.pcr>0)post('Paused hours credited back: '+k+' '+c.id,[['Brand prepayments',c.pcr,0],['Brand credits',0,c.pcr]]);
+ c.pdv=0;c.pcr=0}
+function think(){
+ S.stores.forEach((s,si)=>{
+  if(S.orders.some(o=>o.s===si)||S.tasks.some(k=>k.s===si)||S.sugs.some(g=>g.s===si)||S.dismiss[si]>S.t)return;
+  const low=SKUS.filter(k=>runout(s,k.id)<8).sort((a,b)=>runout(s,a.id)-runout(s,b.id));
+  if(!low.length)return;
+  const q={};low.forEach(k=>q[k.id]=CAP-s.stock[k.id]);
+  const n=Object.values(q).reduce((a,b)=>a+b,0);
+  const g={s:si,q,cost:n*COST,stage:'rec',conf:Math.min(96,80+s.sales[low[0].id].filter(x=>x).length),first:low[0].id};
+  if(S.auto&&g.cost<=100)send(g,true);else S.sugs.push(g);
+ });
+}
+function send(g,auto){const id='PO-'+(S.seq++);S.orders.push({s:g.s,q:g.q,eta:4,id});S.sugs=S.sugs.filter(x=>x!==g);
+ log((auto?'Kaci executed ':'You approved ')+id+' for '+S.stores[g.s].n+': '+Object.entries(g.q).map(([k,v])=>v+' '+sku(k).short).join(', ')+(auto?' (within your €100 limit)':''))}
+function refreshScreen(s){const si=S.stores.indexOf(s);const ok=liveCamps(si).filter(c=>s.stock[c.sku]>0);const prev=s.showing;
+ if(!ok.some(c=>c.sku===s.showing))s.showing=ok.length?ok[0].sku:null;
+ if(prev&&prev!==s.showing&&s.stock[prev]===0)log(s.n+' screen: '+sku(prev).short+' ad paused, out of stock. Now showing '+(s.showing?sku(s.showing).short:'house content'))}
+
+/* drawing */
+function pack(k){
+ if(k.shape==='bottle')return `<svg viewBox="0 0 40 96" aria-hidden="true"><rect x="15" y="2" width="10" height="8" rx="2" fill="#e9eef7"/><path d="M14 10h12v8c0 4 8 8 8 16v54a6 6 0 01-6 6H12a6 6 0 01-6-6V34c0-8 8-12 8-16z" fill="#cfe3fb"/><rect x="6" y="44" width="28" height="26" fill="${k.color}"/><text x="20" y="61" font-size="10" font-weight="800" fill="#fff" text-anchor="middle" font-family="Inter Tight,sans-serif">${k.short[0]}</text><path d="M11 36v50" stroke="#fff" stroke-width="3" opacity=".5"/></svg>`;
+ return `<svg viewBox="0 0 40 96" aria-hidden="true"><rect x="4" y="12" width="32" height="80" rx="7" fill="${k.color}"/><rect x="6" y="6" width="28" height="10" rx="4" fill="#d8dce4"/><rect x="4" y="32" width="32" height="28" fill="${k.dark}"/><text x="20" y="51" font-size="12" font-weight="800" fill="#fff" text-anchor="middle" font-family="Inter Tight,sans-serif">${k.short[0]}</text><rect x="9" y="16" width="5" height="72" rx="2.5" fill="#fff" opacity=".28"/></svg>`}
+const empty='<svg viewBox="0 0 40 96" aria-hidden="true"><rect x="5" y="13" width="30" height="78" rx="7" fill="none" stroke="#56627e" stroke-width="2" stroke-dasharray="5 5"/></svg>';
+const fridge=s=>`<div class="fridge" id="fridgeEl"><div class="head">KAAZ · ${s.n.toUpperCase()}</div><div class="glass">${SKUS.map(k=>{const n=Math.min(6,Math.ceil(s.stock[k.id]/4)),ro=runout(s,k.id),fx=s.fx&&s.fx.id===k.id?s.fx:null;return `<div class="shelf">${Array.from({length:6},(_,i)=>i<n?(fx&&fx.from!=null&&i>=fx.from?`<span class="in" style="animation-delay:${(i-fx.from)*90}ms">${pack(k)}</span>`:pack(k)):(fx&&fx.out===i?`<span class="out">${pack(k)}</span>`:empty)).join('')}</div><div class="slbl"><b>${k.name}</b><span class="${s.stock[k.id]===0||ro<8?'low':''}">${s.stock[k.id]===0?'Sold out':s.stock[k.id]+' left'}</span></div>`}).join('')}</div></div>`;
+function screen(s){const si=S.stores.indexOf(s),k=s.showing&&sku(s.showing),fresh=s.lastShown!==undefined&&s.lastShown!==s.showing;s.lastShown=s.showing;
+ const paused=liveCamps(si).filter(c=>s.stock[c.sku]===0);
+ const inner=k?`<div class="ad${fresh?' swapin':''}" style="background:linear-gradient(120deg,${k.color},${k.dark})"><span class="spon">Sponsored · in stock here</span><div><h2>${k.line}</h2><p>${k.name} · ${k.sub}</p></div><div class="pk">${pack(k)}</div></div>`
+  :`<div class="hcont${fresh?' swapin':''}"><div><b>KAAZ · fresh every day</b>House content: no paid ad is in stock here right now.</div></div>`;
+ const nb=paused.length&&!s.lastBanner;s.lastBanner=!!paused.length;const sw=paused.length?`<div class="swap${nb?' new':''}">${paused.map(c=>sku(c.sku).short).join(' and ')} ad paused: sold out in this store. The brand is not charged.</div>`:'';
+ return `<div class="tv" id="tvEl"><div class="scr">${inner}${sw}</div><div class="meta"><span>In-store screen · ${s.n}</span><span>${k?'Now playing: '+k.name:'House content'}</span></div></div>`}
+function chart(s,id){const k=sku(id),h=s.hist[id],W=600,H=150,n=h.length,ro=runout(s,id);
+ const x=i=>i/(n+12)*W,y=v=>H-10-(v/CAP)*(H-24);
+ const end=Math.min(n-1+ro,n+11),ey=ro<=12?y(0):y(Math.max(0,s.stock[id]-rate(s,id)*12));
+ const lo=Math.max(n-1+ro*.75,n-1),hi=Math.min(n-1+ro*1.35,n+12);
+ return `<svg class="chart${S.fxDraw?' draw':''}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${k.name}: stock over the last 24 hours and Kaci forecast"><line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#e7e3dc" vector-effect="non-scaling-stroke"/><line x1="${x(n-1)}" x2="${x(n-1)}" y1="4" y2="${H-10}" stroke="#cfc9bf" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>${ro<=12&&s.stock[id]>0?`<rect x="${x(lo)}" y="4" width="${Math.max(3,x(hi)-x(lo))}" height="${H-14}" fill="${k.color}" opacity=".12"/>`:''}<polyline class="hist" pathLength="100" points="${h.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="${k.color}" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${s.stock[id]>0?`<line class="fcst" x1="${x(n-1)}" y1="${y(s.stock[id])}" x2="${x(end)}" y2="${ey}" stroke="${k.color}" stroke-width="2.5" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"/>`:''}${ro<=12?`<rect x="${x(end)-5}" y="${y(0)-5}" width="10" height="10" rx="5" fill="#c62828"/>`:''}</svg>`}
+const chip=si=>{const s=S.stores[si],k=s.showing&&sku(s.showing),p=liveCamps(si).some(c=>s.stock[c.sku]===0);
+ return k?`<span class="chip play">${k.short}${p?' · switched':''}</span>`:`<span class="chip house">House content</span>`};
+const minibars=s=>`<div class="mini">${SKUS.map(k=>s.stock[k.id]?`<i style="--c:${k.color};height:${Math.max(8,s.stock[k.id]/CAP*100)}%" title="${k.name}: ${s.stock[k.id]}"></i>`:`<i class="z" title="${k.name}: sold out"></i>`).join('')}</div>`;
+const kaciStatus=si=>{if(S.tasks.some(k=>k.s===si))return `<span class="chip play">Delivery: put away</span>`;const o=S.orders.find(o=>o.s===si);if(o)return `<span class="chip ok">${o.id} in ${o.eta}h</span>`;if(S.sugs.some(g=>g.s===si))return `<span class="chip stop">Restock suggested</span>`;return `<span class="chip house">All good</span>`};
+const tot=()=>S.camps.reduce((a,c)=>({p:a.p+c.paid,d:a.d+c.deliv,c:a.c+c.cred}),{p:0,d:0,c:0});
+
+/* views */
+const V={};
+V.overview=()=>{const t=tot(),playing=S.stores.filter(s=>s.showing).length,sold=S.stores.reduce((a,s)=>a+Object.values(s.sold).reduce((x,y)=>x+y,0),0);
+ return `<div class="kpis"><div class="kpi hot"><b>${eur(t.c)}</b><span>Ad money protected: not charged while out of stock</span></div><div class="kpi"><b>${playing} / 6</b><span>Screens running paid ads</span></div><div class="kpi"><b>${S.prevented}</b><span>Stock-outs prevented by Kaci orders</span></div><div class="kpi"><b>${sold}</b><span>Items sold this week</span></div></div>
+ <div class="g2"><div class="card" id="netEl"><h3>Store network <small>Click a store to open it</small></h3><div class="scroll"><table><thead><tr><th>Store</th><th>Fridge stock</th><th>Screen now</th><th>Kaci</th></tr></thead><tbody>${S.stores.map((s,i)=>`<tr class="click" data-open="${i}" tabindex="0"><td><b>${s.n}</b></td><td>${minibars(s)}</td><td>${chip(i)}</td><td>${kaciStatus(i)}</td></tr>`).join('')}</tbody></table></div><div class="legend">${SKUS.map(k=>`<span><i class="dot" style="--c:${k.color}"></i>${k.name}</span>`).join('')}<span>Dashed red: sold out</span></div></div>
+ <div class="card"><h3>Live activity <small>${time(S.t)}</small></h3><ul class="feed">${S.feed.map(f=>`<li><time>${time(f.t)}</time><span>${f.m}</span></li>`).join('')}</ul></div></div>`};
+V.store=()=>{const s=S.stores[S.sel],worst=[...SKUS].sort((a,b)=>runout(s,a.id)-runout(s,b.id))[0],cid=S.chartSku||worst.id,ck=sku(cid);
+ return `<div class="storehead"><select id="storeSel" aria-label="Choose store">${S.stores.map((x,i)=>`<option value="${i}" ${i===S.sel?'selected':''}>${x.n}</option>`).join('')}</select><div class="btnrow">${SKUS.map(k=>`<button class="gh sm" data-sell="${k.id}">Sell 4 ${k.short}</button>`).join('')}<button class="sm" data-restock="1">Restock all</button></div></div>
+ <div class="stage" id="stageEl"><div>${fridge(s)}</div><div style="display:grid;gap:18px">${screen(s)}
+ <div class="card" id="fcEl"><h3>Stock and forecast <small>Solid: last 24h · dashed: Kaci forecast · shaded: likely run-out window</small></h3><div class="btnrow" style="margin-bottom:8px">${SKUS.map(k=>`<button class="gh sm ${k.id===cid?'sel':''}" data-chart="${k.id}">${k.short}</button>`).join('')}</div>${chart(s,cid)}<div class="legend"><span>${s.stock[cid]===0?`<b style="color:#c62828">${ck.name} is sold out.</b> Its ad is paused here and the brand is not charged.`:`${ck.name} runs out in about <b>${Math.max(1,Math.round(runout(s,cid)))} hours</b> at the current pace.`}</span>${kaciStatus(S.sel)}</div></div></div></div>`};
+V.media=()=>{const t=tot();
+ return `<div class="kpis"><div class="kpi"><b>${eur(t.p)}</b><span>Paid by brands</span></div><div class="kpi"><b>${eur(t.d)}</b><span>Ad time delivered while in stock</span></div><div class="kpi hot"><b>${eur(t.c)}</b><span>Credited back: paused while sold out</span></div><div class="kpi"><b>${eur(t.d*.2)}</b><span>Platform revenue (20%)</span></div></div>
+ <div class="g2"><div style="display:grid;gap:14px">${S.camps.map(c=>{const k=sku(c.sku);return `<div class="card camp" ${c.id==='C-201'?'id="campEl"':''}><h3><span><i class="dot" style="--c:${k.color}"></i>${k.name} · ${c.id}</span><small>${c.stores.length} stores · ${eur(c.paid)} paid</small></h3><div class="bar"><i style="width:${c.deliv/c.paid*100}%;background:${k.color}"></i><i style="width:${c.cred/c.paid*100}%;background:#16794a"></i></div><div class="legend"><span><i class="dot" style="--c:${k.color}"></i>Delivered ${eur(c.deliv)}</span><span><i class="dot" style="--c:#16794a"></i>Credited back ${eur(c.cred)}</span><span>Remaining ${eur(c.paid-c.deliv-c.cred)}</span></div><div class="chips">${c.stores.map((si,j)=>{const s=S.stores[si];return c.hrs[j]<=0?`<span class="chip house">${s.n}: ended</span>`:s.stock[c.sku]===0?`<span class="chip stop">${s.n}: paused</span>`:`<span class="chip play">${s.n}</span>`}).join('')}</div></div>`}).join('')}</div>
+ <div class="card"><h3>Book a campaign <small>What a brand does in the supplier portal</small></h3><div class="form"><label>Brand<select id="fsku">${SKUS.map(k=>`<option value="${k.id}" ${S.form.sku===k.id?'selected':''}>${k.name}</option>`).join('')}</select></label><div class="checks">${S.stores.map((s,i)=>`<label><input type="checkbox" data-fst="${i}" ${S.form.stores.includes(i)?'checked':''}>${s.n}</label>`).join('')}</div><label>Weeks<select id="fwk">${[1,2,3,4].map(w=>`<option ${S.form.weeks===w?'selected':''}>${w}</option>`).join('')}</select></label><div class="btnrow" style="justify-content:space-between;align-items:center"><span class="big">${eur(S.form.stores.length*S.form.weeks*50)}</span><button class="or" id="bookBtn" ${S.form.stores.length?'':'disabled'}>Book and pay</button></div><p class="note">€50 per store per week. In the real product, payment runs through Stripe Connect; here it is simulated. The ad plays only where ${sku(S.form.sku).name} is in stock.</p></div></div></div>`};
+V.kaci=()=>`<div class="switch" id="autoEl"><div><b>Execute tier: let Kaci send routine orders itself</b><p>Only restock orders under €100. Everything else stays Recommend, then Prepare, then your approval.</p></div><button class="tog" role="switch" aria-checked="${S.auto}" aria-label="Let Kaci send orders under €100" id="autoTog"></button></div>
+ <div class="g2"><div class="card" id="sugEl"><h3>Suggestions <small>${S.sugs.length} waiting for you</small></h3><div style="display:grid;gap:12px">${S.sugs.length?S.sugs.map((g,i)=>{const s=S.stores[g.s];return `<div class="sug"><div class="btnrow" style="justify-content:space-between;align-items:center"><span class="tier ${g.stage==='rec'?'t-rec':'t-pre'}">${g.stage==='rec'?'RECOMMEND':'PREPARE'}</span><span class="conf">Confidence ${g.conf}%</span></div><p><b>${s.n}</b>: ${s.stock[g.first]===0?sku(g.first).name+' is sold out and its ad is paused.':sku(g.first).name+' runs out in about '+Math.max(1,Math.round(runout(s,g.first)))+' hours.'}</p>${g.stage==='pre'?`<div class="po">${Object.entries(g.q).map(([k,v])=>`<div><span>${sku(k).name}</span><b>${v} units</b></div>`).join('')}<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:6px"><span>Warehouse cost</span><b>${eur(g.cost)}</b></div></div>`:''}<div class="btnrow">${g.stage==='rec'?`<button class="or sm" data-prep="${i}">Prepare order</button>`:`<button class="or sm" data-send="${i}">Approve and send</button>`}<button class="gh sm" data-dis="${i}">Dismiss</button></div></div>`}).join(''):'<p class="note">Nothing waiting. Kaci is watching 24 products across 6 stores.</p>'}</div>
+ ${S.orders.length?`<h3 style="margin-top:18px">On the way</h3>${S.orders.map(o=>`<div class="btnrow" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span><span class="tier t-exe">SENT</span> ${o.id} · ${S.stores[o.s].n}</span><span class="note">arrives in ${o.eta}h</span></div>`).join('')}`:''}</div>
+ <div class="card"><h3>Ask Kaci <small>Answers come from live store data</small></h3><div class="chat" id="chatEl">${S.chat.map(c=>`<div class="msg ${c.k?'k':'me'}">${c.m}</div>`).join('')}</div><div class="ask">${[['first','Which store needs stock first?'],['best','Best-selling store this week?'],['saved','How much ad money did we protect?'],['ads','Which ads are paused right now?']].map(([q,t])=>`<button class="gh sm" data-ask="${q}">${t}</button>`).join('')}</div></div></div>`;
+V.staff=()=>{const s=S.stores[S.sel],si=S.sel,tk=S.tasks.filter(k=>k.s===si),inc=S.orders.filter(o=>o.s===si),low=SKUS.filter(k=>s.stock[k.id]>0&&(runout(s,k.id)<8||s.stock[k.id]<=5));
+ return `<div class="storehead"><select id="storeSel" aria-label="Choose store">${S.stores.map((x,i)=>`<option value="${i}" ${i===S.sel?'selected':''}>${x.n}</option>`).join('')}</select><span class="note">What the team at ${s.n} sees on their phone</span></div>
+ <div class="staffwrap"><div class="phone" id="phoneEl"><div class="pscr"><div class="notch"></div><div class="phead"><b>KAAZ Staff</b><span>${s.n} · ${time(S.t)}</span></div><div class="pbody">
+ <h4>To do now</h4>${tk.length?tk.map(k=>`<div class="task hot"><p class="t1">Put away delivery ${k.id}</p><p>${Object.entries(k.q).map(([id,q])=>`<b>${q} × ${sku(id).name}</b>`).join('<br>')}<br>Into the drinks fridge by the entrance.</p><button class="or" data-done="${S.tasks.indexOf(k)}">Done ✓</button></div>`).join(''):'<div class="done">Nothing to do right now. Nice work.</div>'}
+ <h4>Coming in</h4>${inc.length?inc.map(o=>`<div class="prow"><span>${o.id} · ${Object.entries(o.q).map(([id,q])=>q+' '+sku(id).short).join(', ')}</span><b>${o.eta}h</b></div>`).join(''):'<div class="prow"><span>No deliveries on the way</span></div>'}
+ <h4>Running low</h4>${low.length?low.map(k=>`<div class="prow"><span>${k.name}</span><b style="color:#c62828">${s.stock[k.id]} left</b></div>`).join(''):'<div class="prow"><span>Everything well stocked</span></div>'}
+ </div><div class="ptabs"><span><b>Tasks</b></span><span>Stock</span><span>Messages</span></div></div></div>
+ <div>${fridge(s)}</div>
+ <div class="card why"><h3>Store screen <small>live</small></h3>${screen(s)}<h3 style="margin-top:16px">Why staff like it</h3><p class="note" style="font-size:14px;line-height:1.6;color:var(--ink)">One clear task at a time, written by Kaci from live stock. No spreadsheets, no guessing which fridge needs what.</p><p class="note" style="font-size:14px;line-height:1.6;margin-top:10px">Tap <b>Done</b> and watch the fridge refill. If a sold-out brand's ad was paused, it turns back on by itself.</p><p class="note" style="margin-top:10px">The real app runs in the phone browser, in Dutch and English.</p></div></div>`};
+V.ledger=()=>{const acc={};S.jrnl.forEach(e=>e.lines.forEach(([a,d,c])=>{acc[a]=acc[a]||{d:0,c:0};acc[a].d+=d;acc[a].c+=c}));const D=Object.values(acc).reduce((x,a)=>x+a.d,0),C=Object.values(acc).reduce((x,a)=>x+a.c,0);
+ return `<div class="g2"><div class="card" id="jEl"><h3>Journal <small>Newest first · every debit has a matching credit</small></h3><div class="scroll"><table class="je"><thead><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody>${S.jrnl.slice(0,10).map((e,ei)=>`<tr class="desc${ei<S.flashN?' flash':''}"><td colspan="3">${time(e.t)} · ${e.desc}</td></tr>${e.lines.map(([a,d,c])=>`<tr class="${ei<S.flashN?'flash':''}"><td class="${c?'cr':'acct'}">${a}</td><td class="n">${d?eur(d):''}</td><td class="n">${c?eur(c):''}</td></tr>`).join('')}`).join('')}</tbody></table></div></div>
+ <div class="card" id="tbEl"><h3>Trial balance <small>All ${S.jrnl.length} entries</small></h3><table><thead><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody>${Object.entries(acc).map(([a,v])=>`<tr><td>${a}</td><td class="n">${v.d?eur(v.d):''}</td><td class="n">${v.c?eur(v.c):''}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="n"><b>${eur(D)}</b></td><td class="n"><b>${eur(C)}</b></td></tr></tbody></table><p style="margin:14px 0 8px"><span class="bal">${Math.abs(D-C)<.005?'✓ Debits equal credits. The books balance.':'Out of balance'}</span></p><p class="note">In the real product, money moves through Stripe Connect. This ledger is the record that auditors and brands can check.</p></div></div>`};
+V.supplier=()=>{const c=S.camps[0],sold=S.stores.reduce((a,s)=>a+s.sold.volt,0);
+ return `<div class="lock" id="lockEl"><b>Signed in as Voltage Energy.</b> Brands see only their own products and campaigns. KAAZ's other suppliers, margins and stock stay hidden.</div>
+ <div class="kpis"><div class="kpi"><b>${sold}</b><span>Voltage sold this week</span></div><div class="kpi"><b>${eur(c.deliv)}</b><span>Ad time delivered while in stock</span></div><div class="kpi hot"><b>${eur(c.cred)}</b><span>Credited back to you</span></div><div class="kpi"><b>${S.stores.filter(s=>s.stock.volt===0).length}</b><span>Stores sold out right now</span></div></div>
+ <div class="card"><h3>Your product, store by store</h3><div class="scroll"><table><thead><tr><th>Store</th><th class="n">In stock</th><th class="n">Sold</th><th>Your ad</th></tr></thead><tbody>${S.stores.map(s=>`<tr><td>${s.n}</td><td class="n">${s.stock.volt}</td><td class="n">${s.sold.volt}</td><td>${s.stock.volt===0?'<span class="chip stop">Paused, not charged</span>':'<span class="chip play">Eligible to play</span>'}</td></tr>`).join('')}</tbody></table></div></div>`};
+
+function render(force){
+ if(!force&&Date.now()-S.hold<450)return;
+ $('clock').textContent=time(S.t);
+ $('navbtns').innerHTML=VIEWS.map(([v,t])=>`<button data-view="${v}" ${S.view===v?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${ICON[v]}</svg>${t}${v==='kaci'&&S.sugs.length?` <span class="chip stop" style="margin-left:auto;padding:1px 8px">${S.sugs.length}</span>`:''}</button>`).join('');
+ $('vtitle').textContent=VIEWS.find(v=>v[0]===S.view)[1]+(S.view==='store'||S.view==='staff'?' · '+S.stores[S.sel].n:'');
+ $('view').innerHTML=V[S.view]();
+ S.stores.forEach(x=>x.fx=null);S.fxDraw=false;S.flashN=0;
+ const ch=$('chatEl');if(ch)ch.scrollTop=ch.scrollHeight;
+ if(T.on)spot();
+}
+function ask(q){const st=S.stores;let a='';
+ const qs={first:'Which store needs stock first?',best:'Best-selling store this week?',saved:'How much ad money did we protect?',ads:'Which ads are paused right now?'};
+ if(q==='first'){let b=null;st.forEach(s=>SKUS.forEach(k=>{const r=runout(s,k.id);if(!b||r<b.r)b={s,k,r}}));a=b.s.stock[b.k.id]===0?`${b.s.n} is already out of ${b.k.name}. There's a restock order waiting for you in Suggestions.`:`${b.s.n}: ${b.k.name} runs out in about ${Math.max(1,Math.round(b.r))} hours. I'd restock it first.`}
+ if(q==='best'){const r=st.map(s=>[s.n,Object.values(s.sold).reduce((a,b)=>a+b,0)]).sort((a,b)=>b[1]-a[1]);a=`${r[0][0]} leads with ${r[0][1]} items sold, then ${r[1][0]} with ${r[1][1]}.`}
+ if(q==='saved'){const t=tot();a=`${eur(t.c)} of ad time was not charged because the product was sold out. Brands paid only for ${eur(t.d)} of screen time when shoppers could actually buy.`}
+ if(q==='ads'){const p=[];st.forEach((s,si)=>liveCamps(si).forEach(c=>{if(s.stock[c.sku]===0)p.push(sku(c.sku).short+' at '+s.n)}));a=p.length?'Paused right now: '+p.join(', ')+'. Those screens switched to a brand that is in stock.':'Nothing is paused. Every campaign product is in stock where it plays.'}
+ S.chat.push({k:0,m:qs[q]},{k:1,m:a});S.chat=S.chat.slice(-12);render(true)}
+function act(el){const d=el.dataset;
+ if(d.view){S.view=d.view;render(true);window.scrollTo(0,0);return}
+ if(d.open!=null){S.sel=+d.open;S.chartSku=null;S.view='store';render(true);window.scrollTo(0,0);return}
+ if(d.chart){S.chartSku=d.chart;render(true);return}
+ if(d.sell){const s=S.stores[S.sel],id=d.sell,q=Math.min(4,s.stock[id]);if(q){s.stock[id]-=q;s.sold[id]+=q;s.sales[id].push(q);s.sales[id].shift();s.hist[id][s.hist[id].length-1]=s.stock[id];log(q+' '+sku(id).short+' sold at '+s.n+(s.stock[id]===0?'. Sold out':''));refreshScreen(s);think()}S.chartSku=id;render(true);return}
+ if(d.restock){const s=S.stores[S.sel];SKUS.forEach(k=>{s.stock[k.id]=CAP;s.hist[k.id][s.hist[k.id].length-1]=CAP});S.sugs=S.sugs.filter(g=>g.s!==S.sel);log('Manual restock at '+s.n);refreshScreen(s);render(true);return}
+ if(d.prep!=null){const g=S.sugs[+d.prep];g.stage='pre';log('Kaci prepared a restock order for '+S.stores[g.s].n+' ('+eur(g.cost)+')');render(true);return}
+ if(d.send!=null){send(S.sugs[+d.send],false);render(true);return}
+ if(d.dis!=null){const g=S.sugs[+d.dis];S.dismiss[g.s]=S.t+8;S.sugs.splice(+d.dis,1);render(true);return}
+ if(d.ask){ask(d.ask);return}
+ if(d.done!=null){const k=S.tasks[+d.done];if(k)complete(k,false);render(true);return}
+ if(d.fst!=null){const i=+d.fst;S.form.stores=el.checked?[...new Set([...S.form.stores,i])]:S.form.stores.filter(x=>x!==i);render(true);return}
+ if(el.id==='bookBtn'){const f=S.form,amt=f.stores.length*f.weeks*50,id='C-'+(201+S.camps.length);S.camps.push({id,sku:f.sku,stores:[...f.stores].sort(),hrs:f.stores.map(()=>f.weeks*168),paid:amt,deliv:0,cred:0,pdv:0,pcr:0});post('Brand payment received: '+sku(f.sku).name+' '+id,[['Stripe balance',amt,0],['Brand prepayments',0,amt]]);log(sku(f.sku).name+' booked '+f.stores.length+' stores for '+f.weeks+' week'+(f.weeks>1?'s':'')+': '+eur(amt)+' paid');S.stores.forEach(refreshScreen);render(true);return}
+ if(el.id==='autoTog'){S.auto=!S.auto;log(S.auto?'Execute tier on: Kaci may send restock orders under €100':'Execute tier off');if(S.auto)[...S.sugs].filter(g=>g.cost<=100).forEach(g=>send(g,true));render(true)}
+}
+
+let timer=null;
+function loop(){clearInterval(timer);if(S.run)timer=setInterval(()=>{step(false);render()},S.speed===1?1000:350)}
+function setRun(v){S.run=v;$('play').textContent=v?'Pause':'Resume';$('play').setAttribute('aria-pressed',v);loop()}
+
+const T={on:false,i:0,play:true,timers:[],start:0,left:0};
+const CAL='https://calendly.com/tarun-parashar-alicorninfotech/30min';
+const later=(ms,fn)=>T.timers.push(setTimeout(fn,ms));
+const follow=id=>{if(innerWidth<860){const el=$(id);if(el)el.scrollIntoView({block:'start',behavior:'smooth'})}};
+function tap(sel,fn){const el=document.querySelector(sel);if(el){el.classList.add('tapped');el.focus({preventScroll:true})}setTimeout(fn,520)}
+function sellOne(){const s=S.stores[3];if(s.stock.volt<=0)return;const before=Math.ceil(s.stock.volt/4);s.stock.volt--;s.sold.volt++;s.hist.volt[23]=s.stock.volt;const after=Math.ceil(s.stock.volt/4);if(after<before)s.fx={id:'volt',out:after};if(s.stock.volt===0){log('Voltage Energy sold out at Utrecht Neude');refreshScreen(s);think()}render(true)}
+const steps=[
+ {v:'overview',el:'netEl',dur:6500,h:'This is KAAZ, live',p:'Six stores, four drink brands and a screen in every store. Stock streams in from the POS and smart fridges every few minutes.'},
+ {v:'store',sel:3,chart:'volt',el:'fcEl',dur:8000,h:'Kaci sees the run-out coming',p:'At Utrecht Neude, Voltage Energy is selling fast. The dashed line is Kaci\'s forecast of when the fridge will be empty.',setup:()=>{const s=S.stores[3];s.stock.volt=5;s.hist.volt=s.hist.volt.map((v,i)=>i<12?Math.min(24,22-Math.floor(i/3)):Math.max(5,19-Math.round((i-12)*1.2)));s.hist.volt[23]=5;s.sales.volt=s.sales.volt.map((v,i)=>i%3?1:2);S.sugs=S.sugs.filter(g=>g.s!==3);S.orders=S.orders.filter(o=>o.s!==3);S.tasks=S.tasks.filter(k=>k.s!==3);s.showing='volt';s.lastShown='volt';s.lastBanner=false;S.fxDraw=true}},
+ {v:'store',sel:3,chart:'volt',el:'stageEl',dur:9500,h:'The fridge empties. The ad stops itself',p:'Watch the last cans sell. The moment Voltage is gone, the screen switches to a brand that is in stock. No shopper sees an ad for something they can\'t buy.',scene:[[900,sellOne],[1600,sellOne],[2300,sellOne],[3000,sellOne],[3700,sellOne],[4300,()=>follow('tvEl')]]},
+ {v:'media',el:'campEl',dur:7000,h:'The brand isn\'t charged for it',p:'Every hour the ad was paused is credited back to Voltage Energy. Brands pay only for screen time where a sale is possible.',setup:()=>{for(let i=0;i<3;i++)step(false)},after:()=>{const k=document.querySelector('.kpi.hot');if(k)k.classList.add('bump')}},
+ {v:'kaci',el:'sugEl',dur:8000,h:'Kaci drafts the fix. You approve',p:'Recommend, then Prepare, then one tap from you. Routine orders under €100 can even run on autopilot with the Execute switch.',setup:()=>{think();S.sugs.filter(g=>g.s===3).forEach(g=>g.stage='pre');const i=S.sugs.findIndex(g=>g.s===3);if(i>0)S.sugs.unshift(S.sugs.splice(i,1)[0])},scene:[[3600,()=>tap('[data-send="0"]',()=>{const g=S.sugs.find(g=>g.s===3);if(g)send(g,false);render(true)})]]},
+ {v:'staff',sel:3,el:'phoneEl',dur:9500,h:'The store team gets one clear task',p:'The delivery lands on the staff app. One tap on Done: the fridge refills, and the Voltage ad comes back on the store screen by itself.',setup:()=>{const g=S.sugs.find(g=>g.s===3);if(g)send(g,false);const o=S.orders.find(o=>o.s===3);if(o){S.orders=S.orders.filter(x=>x!==o);arrive(o)}const s=S.stores[3];s.lastShown=s.showing},scene:[[3800,()=>tap('[data-done]',()=>{const k=S.tasks.find(k=>k.s===3);if(!k)return;const s=S.stores[3];const from=Math.ceil(s.stock.volt/4);complete(k,false);s.fx={id:'volt',from};render(true);later(500,()=>follow('fridgeEl'));later(3000,()=>follow('tvEl'))})]]},
+ {v:'ledger',el:'tbEl',dur:7000,h:'Every euro on the books',p:'Brand payments, the 20% platform share, agency payouts and credits are all double-entry. Debits always equal credits.',setup:()=>{const n=S.jrnl.length;S.camps.forEach(flush);S.flashN=S.jrnl.length-n}},
+ {v:'supplier',el:'lockEl',dur:7000,h:'Brands see only their own data',p:'This is Voltage Energy\'s login: their stock, sales and ad money, nothing else. KAAZ can sell this as supplier analytics seats.'}];
+function clearT(){T.timers.forEach(clearTimeout);T.timers=[]}
+function spot(){document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));const st=steps[T.i];const el=st&&$(st.el);if(el)el.classList.add('spot')}
+function ctl(){$('tctl').innerHTML=`<button class="gh sm" id="tback" ${T.i===0?'disabled':''}>Back</button><button class="gh sm" id="tplay">${T.play?'❚❚ Pause':'▶ Play'}</button><button class="or sm" id="tnext">${T.i===steps.length-1?'Finish':'Next'}</button>`}
+function timebar(ms){const b=$('ttime');b.style.animation='none';void b.offsetWidth;b.style.animation=`fill ${ms}ms linear forwards`;b.style.animationPlayState=T.play?'running':'paused'}
+function tourGo(i){clearT();T.i=i;const st=steps[i];
+ if(st.sel!=null)S.sel=st.sel;S.chartSku=st.chart||null;S.view=st.v;
+ const first=!st.done;if(first&&st.setup)st.setup();
+ render(true);if(first&&st.after)st.after();
+ if(first&&st.scene)st.scene.forEach(([ms,fn])=>later(ms,fn));st.done=true;
+ $('tstep').textContent='Step '+(i+1)+' of '+steps.length;$('th').textContent=st.h;$('tp').textContent=st.p;$('tbar').style.width=((i+1)/steps.length*100)+'%';
+ ctl();timebar(st.dur);T.start=Date.now();T.left=st.dur;
+ if(T.play)T.adv=setTimeout(()=>tourNext(),st.dur);
+ const el=$(st.el);if(el)el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function tourNext(){clearTimeout(T.adv);if(T.i<steps.length-1)tourGo(T.i+1);else tourFinish()}
+function tourFinish(){clearTimeout(T.adv);clearT();document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));
+ $('tstep').textContent='Tour complete';$('th').textContent='That\'s Tec is King';$('tp').textContent='Our proposal builds this as a live MVP in 16 weeks across all 25 KAAZ stores. Explore the demo freely, or let\'s talk it through.';$('tbar').style.width='100%';$('ttime').style.animation='none';$('ttime').style.width='100%';
+ $('tctl').innerHTML=`<div class="endbtns" style="width:100%"><a href="${CAL}">Book a 30-minute call</a><div class="btnrow"><button class="gh sm" id="texp" style="flex:1">Explore on my own</button><button class="gh sm" id="treplay" style="flex:1">↺ Replay tour</button></div></div>`}
+function tourPlay(){T.play=!T.play;const b=$('ttime');if(T.play){T.start=Date.now();b.style.animationPlayState='running';T.adv=setTimeout(()=>tourNext(),T.left)}else{clearTimeout(T.adv);T.left=Math.max(0,T.left-(Date.now()-T.start));b.style.animationPlayState='paused'}ctl()}
+function tourStart(){init();steps.forEach(s=>s.done=false);T.on=true;T.play=true;setRun(false);$('toasts').innerHTML='';$('tour').classList.add('on');$('ttime').style.width='';tourGo(0)}
+function tourEnd(){clearTimeout(T.adv);clearT();T.on=false;$('tour').classList.remove('on');document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));setRun(true);render(true)}
+document.addEventListener('pointerdown',()=>{S.hold=Date.now()});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-view],[data-open],[data-chart],[data-sell],[data-restock],[data-prep],[data-send],[data-dis],[data-ask],[data-done],[data-fst],#bookBtn,#autoTog');if(el)act(el)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('tr[data-open]'))act(e.target);if(T.on&&e.key==='Escape')tourEnd()});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='storeSel'){S.sel=+e.target.value;S.chartSku=null;render(true)}if(id==='fsku'){S.form.sku=e.target.value;render(true)}if(id==='fwk'){S.form.weeks=+e.target.value;render(true)}});
+$('play').addEventListener('click',()=>setRun(!S.run));
+$('speed').addEventListener('click',()=>{S.speed=S.speed===1?4:1;$('speed').textContent='Speed ×'+S.speed;loop()});
+$('reset').addEventListener('click',()=>{if(T.on)tourEnd();init();setRun(true);render(true)});
+$('tourbtn').addEventListener('click',tourStart);
+$('texit').addEventListener('click',tourEnd);
+$('tour').addEventListener('click',e=>{const id=e.target.id;if(id==='tnext')tourNext();if(id==='tback'&&T.i>0){clearTimeout(T.adv);tourGo(T.i-1)}if(id==='tplay')tourPlay();if(id==='texp')tourEnd();if(id==='treplay')tourStart()});
+
+$('wtour').addEventListener('click',()=>{$('welcome').hidden=true;tourStart()});
+$('wexp').addEventListener('click',()=>{$('welcome').hidden=true;setRun(true)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('welcome').hidden){$('welcome').hidden=true;setRun(true)}});
+init();S.run=false;render(true);$('play').textContent='Resume';$('wtour').focus();
+}
+</script>
+</body>
+</html>
