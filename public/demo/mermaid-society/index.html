@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mermaid Society · Booking demo by Alicorn Infotech</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--teal:#063c40;--teal2:#0c5056;--deep:#04292c;--cream:#f5f0e5;--paper:#fffdf8;--gold:#c6a267;--gold2:#8a6a35;--ink:#0f2426;--soft:#55666a;--line:#e6dccb;--red:#b3261e;--ok:#1d6b45}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:15px/1.55 Montserrat,system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.15}
+h4{margin:0;font-size:15px}
+p{margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:42px;padding:0 16px;font-weight:600;background:var(--teal);color:#fff}
+button.gold{background:var(--gold);color:var(--deep)}
+button.gh{background:#fff;color:var(--teal);border:1px solid var(--line)}
+button.sm{min-height:34px;padding:0 11px;font-size:13px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:#fff;color:var(--ink);width:100%}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--teal);flex:none;margin:2px 0 0}
+label{display:grid;gap:4px;font-size:13px;color:var(--soft);font-weight:500}
+.top{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:12px 24px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font:700 22px "Playfair Display",serif;color:#fff}
+.brand span{font-size:12px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{background:transparent;color:#cfe0de;min-height:38px;font-weight:500}
+.tabs button[aria-current=page]{background:var(--teal2);color:#fff;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 120px}
+.notice{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--soft);margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{font-size:20px;margin-bottom:12px}
+.eb{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);font-weight:700;margin-bottom:6px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:24px;align-items:start}
+.step{margin-bottom:18px}
+.step>.hd{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.step>.hd i{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--deep);display:grid;place-items:center;font:700 14px Montserrat;font-style:normal;flex:none}
+.step>.hd h3{font-size:21px;margin:0}
+.who{background:var(--teal);color:#fff;border-radius:14px;padding:14px 18px;margin-bottom:18px;display:flex;gap:14px;align-items:center}
+.who b{color:var(--gold)}
+.exps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.opt{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--ink);font-weight:500;min-height:0;display:grid;gap:4px;align-content:start}
+.opt b{font:700 17px "Playfair Display",serif}
+.opt .pr{font-weight:700;color:var(--teal)}
+.opt small{color:var(--soft);font-size:12.5px}
+.opt[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal);background:#f3f8f7}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:3px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.c-ok{background:#e6f2ea;color:var(--ok)}.c-red{background:#fbe9e7;color:var(--red)}.c-gold{background:#f6ecd8;color:var(--gold2)}.c-grey{background:#eef0f0;color:var(--soft)}
+.vbtn{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
+.vbtn[aria-pressed=true]{border-color:var(--teal);background:#f3f8f7;color:var(--teal)}
+.sess{display:grid;gap:8px}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font-weight:500;text-align:left;min-height:0}
+.srow[aria-pressed=true]{border-color:var(--teal);background:#f3f8f7}
+.srow b{display:block}
+.srow small{color:var(--soft)}
+.left{font-weight:700;color:var(--teal);white-space:nowrap}
+.left.few{color:var(--red)}
+.vinfo{font-size:13px;color:var(--soft);margin-top:8px}
+.stepper{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.stepper button{width:42px;padding:0;font-size:20px}
+.stepper b{font-size:18px;min-width:24px;text-align:center}
+.kid{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:#fff;display:grid;gap:10px}
+.kid .row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,.8fr);gap:10px;align-items:end}
+.grp{min-height:44px;border-radius:10px;background:var(--cream);display:flex;align-items:center;padding:0 12px;font-weight:600;color:var(--teal);font-size:14px}
+.tick{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:14px;line-height:1.45;cursor:pointer;font-weight:500}
+.tick.req{background:#f3f8f7;border-radius:10px;padding:10px 12px}
+.tick.miss{background:#fbe9e7}
+.guard{border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;background:#fffaf0}
+.adds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.add{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;cursor:pointer;color:var(--ink);font-size:14px}
+.add b{display:block}
+.sum{position:sticky;top:84px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px}
+.sum h3{font-size:20px}
+.line{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.line.tot{font-size:18px;font-weight:700;border-top:1px solid var(--line);padding-top:10px}
+.why{font-size:13px;color:var(--red);font-weight:600}
+.codeok{font-size:13px;color:var(--ok);font-weight:600}
+.small{font-size:12.5px;color:var(--soft)}
+.conf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.big{font:700 34px "Playfair Display",serif;color:var(--teal)}
+.pid{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.pid code{font:600 13px ui-monospace,Menlo,monospace;background:var(--cream);border-radius:6px;padding:2px 7px}
+.mail{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.mail .mh{background:var(--cream);padding:12px 16px;font-size:13px;color:var(--soft)}
+.mail .mh b{display:block;color:var(--ink);font-size:15px}
+.mail .mt{background:var(--teal);color:#fff;text-align:center;padding:18px;font:700 22px "Playfair Display",serif}
+.mail .mb{padding:16px;display:grid;gap:10px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font:700 26px "Playfair Display",serif;color:var(--teal)}
+.kpi span{font-size:13px;color:var(--soft)}
+.kpi.hot{background:var(--teal);border-color:var(--teal)}.kpi.hot b{color:var(--gold)}.kpi.hot span{color:#cfe0de}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12.5px;color:var(--soft);font-weight:600;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sel td{background:#f3f8f7}
+.cap{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#efe9dd;min-width:120px}
+.cap i{display:block;height:100%}
+.g1{background:var(--teal)}.g2{background:var(--gold)}.gc{background:#8fb8b3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.adm{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.form{display:grid;gap:10px}
+.form .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.err{color:var(--red);font-size:13px;font-weight:600}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--red);font-weight:700}
+.race{display:grid;gap:8px;margin-top:12px}
+.race div{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;align-items:center}
+.feed{display:grid;gap:10px}
+.ev{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.ev .eh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.ev pre{margin:0;font:12.5px/1.5 ui-monospace,Menlo,monospace;background:var(--cream);border-radius:8px;padding:10px;overflow-x:auto;white-space:pre}
+.safe{background:var(--teal);color:#fff;border-radius:14px;padding:14px 18px;margin-bottom:18px}
+.safe b{color:var(--gold)}
+.k2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.modal{position:fixed;inset:0;background:rgba(4,41,44,.6);display:grid;place-items:center;z-index:60;padding:16px}
+.modal[hidden]{display:none}
+.mcard{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:24px;max-height:calc(100vh - 32px);overflow:auto;display:grid;gap:12px}
+.mcard h2{font-size:26px}
+.shop{display:flex;align-items:center;gap:8px;font-weight:700;color:#5c6ac4;font-size:13px}
+.welcome .mcard{max-width:580px;padding:30px}
+.welcome h2{font-size:32px}
+.welcome ul{margin:0;padding-left:1.2em;color:var(--soft);line-height:1.7}
+.tour{position:fixed;right:20px;bottom:20px;width:min(390px,calc(100% - 24px));background:var(--deep);color:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:50;display:none}
+.tour.on{display:block}
+.tour .st{font-size:12px;color:var(--gold);font-weight:700}
+.tour h4{font:700 20px "Playfair Display",serif;margin:4px 0 6px}
+.tour p{margin:0 0 14px;color:#d5e2e0;font-size:14px}
+.tour .bar{height:4px;background:var(--teal2);border-radius:2px;margin:0 30px 12px 0;overflow:hidden}
+.tour .bar i{display:block;height:100%;background:var(--gold)}
+.tour .ctl{display:flex;justify-content:space-between;gap:8px}
+.tour .x{position:absolute;top:8px;right:8px;background:transparent;color:#9fb5b3;min-height:32px;padding:0 10px}
+.tour a.cta{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--gold);color:var(--deep);font-weight:700;text-decoration:none;margin-bottom:8px}
+.spot{outline:3px solid var(--gold);outline-offset:4px;border-radius:16px;animation:pulse 1.6s infinite;scroll-margin-top:90px}
+@keyframes pulse{50%{outline-color:rgba(198,162,103,.3)}}
+@keyframes popin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.popin{animation:popin .4s ease both}
+.toasts{position:fixed;left:20px;bottom:20px;display:grid;gap:8px;z-index:40;width:min(340px,calc(100% - 24px));pointer-events:none}
+.toast{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:13px;box-shadow:0 8px 20px rgba(4,41,44,.12);animation:popin .3s ease both;transition:opacity .4s}
+.foot{font-size:12px;color:var(--soft);text-align:center;padding:20px}
+@media(max-width:980px){.book,.conf,.adm,.k2{grid-template-columns:minmax(0,1fr)}.sum{position:static}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.top{padding:10px 14px}.wrap{padding:16px 14px 220px}.exps,.adds{grid-template-columns:minmax(0,1fr)}.kid .row,.form .two{grid-template-columns:minmax(0,1fr)}.tour{left:10px;right:10px;width:auto;bottom:10px}.toasts{bottom:12px;left:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><b>Mermaid Society</b><span>Booking demo</span></div>
+<nav class="tabs" id="tabs" aria-label="Views"></nav>
+<button class="gold sm" id="tourbtn">▶ Guided tour</button></header>
+<main class="wrap" id="view"></main>
+<p class="foot">Interactive demo by Alicorn Infotech. Sessions, people, products and prices of add-ons are example data. Nothing is charged.</p>
+<div class="modal" id="modal" hidden><div class="mcard" id="mcard" role="dialog" aria-modal="true"></div></div>
+<div class="modal welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wt"><div class="mcard"><p class="eb">Interactive demo for Mermaid Society</p><h2 id="wt">The booking system from our proposal</h2><p style="color:var(--soft)">Try what parents, you and Klaviyo would each see:</p><ul><li>Parents book one or more children, with a swim confirmation for each child</li><li>20 places stay 20 places, whatever the ages</li><li>You add sessions, give complimentary places and download registers</li><li>Klaviyo gets the booking, never the children's details</li></ul><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><button class="gold" id="wtour">▶ Take the 2-minute tour</button><button class="gh" id="wexp">Explore on my own</button></div><p class="small">Built by Alicorn Infotech. Example data, nothing is charged.</p></div></div>
+<div class="tour" id="tour" role="dialog" aria-live="polite" aria-label="Guided tour"><button class="x" id="tx" aria-label="Exit tour">✕</button><div class="bar"><i id="tbar"></i></div><div class="st" id="tst"></div><h4 id="th"></h4><p id="tp"></p><div id="tctl"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const aud=v=>'A$'+Number(v).toLocaleString('en-AU',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const TODAY='2026-12-15';
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fdate=s=>{const[y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d);return DOW[t.getDay()]+' '+d+' '+MON[m-1]+' '+y};
+const EXP={
+ om:{id:'om',name:'Ocean Magic',dur:'2-hour experience',price:147,cap:10,per:'child',guard:true,blurb:'A parent or guardian stays on site.'},
+ ac:{id:'ac',name:'Summer Mermaid Academy',dur:'Full-day experience',price:247,cap:20,per:'child',guard:false,blurb:'Drop-off, full day of mermaid skills.'},
+ pg:{id:'pg',name:'Private group experience',dur:'2-hour private experience',price:1297,cap:10,per:'group',guard:false,blurb:'Your group only, up to 10 children.'}};
+const ADDS=[{id:'photo',name:'Photography package',price:79,sub:'Edited photos of your child, emailed after the day',for:['om','ac','pg']},{id:'video',name:'Mermaid video reel',price:99,sub:'A short underwater film',for:['ac','pg']},{id:'tail',name:'Mermaid tail to keep',price:129,sub:'Fabric tail in their size',for:['om','ac']},{id:'shell',name:'Pearl shell keepsake',price:29,sub:'Engraved with their name',for:['om','ac','pg']}];
+const NAMES=['Ava','Isla','Olivia','Charlotte','Mia','Amelia','Ruby','Grace','Chloe','Zoe','Harper','Lily','Leo','Noah','Oliver','Jack','Ella','Sophie','Willow','Matilda','Evie','Poppy','Hazel','Ivy','Luca','Max'];
+const PARENTS=['Sarah K.','Emma R.','Jess T.','Kate M.','Priya S.','Lauren B.','Tom H.','Mel C.','Anna W.','Rachel P.'];
+let S;
+function fresh(){
+ const ven=[{id:'gr',name:'Greystanes',info:'Indoor heated pool. Arrive 15 minutes early; parking on site.',exps:['ac']},{id:'ca',name:'Carlingford Retreat',info:'Private retreat pool. Bring a packed lunch and a water bottle.',exps:['ac']},{id:'ba',name:'Bayview Bliss',info:'Covered pool by the bay. Hats and sunscreen for the outdoor break.',exps:['ac']},{id:'jb',name:'Jervis Bay',info:'Two-hour and private sessions only. Parents wait in the lounge.',exps:['om','pg']}];
+ const sess=[['s1','ac','gr','2027-01-05','9:00am–5:00pm',20,19],['s2','ac','ca','2027-01-07','10:00am–5:30pm',20,11],['s3','ac','ba','2027-01-12','9:00am–5:00pm',20,6],['s4','om','jb','2027-01-09','10:00am–12:00pm',10,4],['s5','om','jb','2027-01-09','1:00pm–3:00pm',10,10],['s6','om','jb','2027-01-10','10:00am–12:00pm',10,3],['s7','pg','jb','2027-01-16','10:00am–12:00pm',10,0],['s0','om','jb','2026-12-12','10:00am–12:00pm',10,7]].map(([id,exp,v,date,time,cap,n])=>({id,exp,v,date,time,cap,closed:false,seed:n}));
+ const st={view:'book',ven,sess,parts:[],orders:1030,events:[],sel:'s2',
+  b:{exp:null,v:null,sid:null,n:1,kids:[{name:'',age:''}],swim:[false],guard:false,adds:{},code:'',tried:false},
+  last:null,
+  aff:[{name:'Coastal Swim School',type:'Swim school',code:'SWIMSCHOOL',book:3,rev:741,com:148.2,status:'Approved'},{name:'Harbour View Hotel',type:'Hotel',code:'HARBOURSTAY',book:1,rev:247,com:49.4,status:'Pending'},{name:'@saltwater.mum',type:'Influencer',code:'SALTWATER',book:2,rev:294,com:58.8,status:'Approved'}],
+  vou:[{code:'GIFT-7Q2M',type:'ac',value:247,status:'Unused',by:'Gift purchase, 11 Dec',aff:'SWIMSCHOOL'},{code:'GIFT-OM47',type:'om',value:147,status:'Unused',by:'Gift purchase, 13 Dec',aff:'—'},{code:'GIFT-K8RD',type:'ac',value:247,status:'Redeemed',by:'Gift purchase, 2 Dec',aff:'—'}],
+  race:null,adminErr:'',newVen:false,form:{exp:'ac',v:'gr',date:'2027-01-19',time:'9:00am–5:00pm',cap:20,vname:''}};
+ let k=0,o=901;
+ st.sess.forEach(s=>{for(let i=0;i<s.seed;i++){const age=7+((k*5+i*3)%6);const comp=s.id==='s2'&&i===0;if(i%2===0||i===0)o++;st.parts.push({pid:'MS-'+o+'-'+(i%2+1),sid:s.id,name:comp?'Ella (complimentary)':NAMES[k%NAMES.length]+' '+String.fromCharCode(65+(k*7)%26)+'.',age,grp:age<=9?'7–9':'10–12',swim:true,guard:EXP[s.exp].guard,reg:(k%4)!==1,waiver:(k%4)!==1,photo:(k%3)===0?'No':'Yes',order:'#'+o,parent:PARENTS[k%PARENTS.length],comp,why:comp?'Partner swim school trial':'',in:false});k++}});
+ const ev=(t,name,email,props)=>st.events.push({t,name,email,props});
+ ev('14 Dec, 7:12pm','Academy Booking Confirmed','emma.r@example.com',{booking_ref:'#1029',experience:'Summer Mermaid Academy',venue:'Carlingford Retreat',date:'2027-01-07',children:2});
+ ev('14 Dec, 7:12pm','Registration Outstanding','emma.r@example.com',{booking_ref:'#1029',outstanding:2,registration_link:'https://mermaidsociety.com.au/register/#1029'});
+ ev('15 Dec, 8:03am','Placed Order','kate.m@example.com',{source:'Shopify POS',items:['Pearl shell keepsake'],total:29});
+ st.events.reverse();
+ return st;
+}
+const sess=id=>S.sess.find(s=>s.id===id);
+const ven=id=>S.ven.find(v=>v.id===id);
+const taken=s=>S.parts.filter(p=>p.sid===s.id).length;
+const left=s=>s.cap-taken(s);
+const past=s=>s.date<TODAY;
+const open=s=>!past(s)&&!s.closed&&left(s)>0;
+function toast(m){const b=$('toasts'),d=document.createElement('div');d.className='toast';d.textContent=m;b.appendChild(d);while(b.children.length>3)b.firstChild.remove();setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),450)},3200)}
+function evt(name,email,props){const n=new Date();S.events.unshift({t:'15 Dec, '+n.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}),name,email,props,fresh:true})}
+
+/* booking */
+function price(){const b=S.b,e=b.exp&&EXP[b.exp];if(!e)return{exp:0,adds:0,v:0,tot:0};const exp=e.per==='group'?e.price:e.price*b.n;const adds=Object.keys(b.adds).filter(k=>b.adds[k]).reduce((a,k)=>a+ADDS.find(x=>x.id===k).price*(k==='video'?1:b.n),0);const cv=code();const v=cv&&cv.kind==='v'&&cv.ok?Math.min(cv.value,exp):0;return{exp,adds,v,tot:exp+adds-v}}
+function code(){const c=S.b.code.trim().toUpperCase();if(!c)return null;const a=S.aff.find(x=>x.code===c);if(a)return{kind:'a',ok:true,a,msg:'Referred by '+a.name+'. No discount; they earn 20% on the experience.'};const v=S.vou.find(x=>x.code===c);if(v){if(v.status==='Redeemed')return{kind:'v',ok:false,msg:'This voucher has already been used.'};if(S.b.exp&&v.type!==S.b.exp)return{kind:'v',ok:false,msg:'This voucher is for '+EXP[v.type].name+'.'};return{kind:'v',ok:true,value:v.value,v,msg:EXP[v.type].name+' voucher: '+aud(v.value)+' off.'}}return{kind:'x',ok:false,msg:'We don\'t recognise this code.'}}
+function problems(){const b=S.b,e=b.exp&&EXP[b.exp],out=[];if(!b.exp)return['Choose an experience'];if(!b.v)return['Choose a venue'];if(!b.sid)return['Choose a session'];b.kids.forEach((k,i)=>{if(!k.name.trim())out.push('Add child '+(i+1)+'\'s first name');else if(!k.age)out.push('Add '+esc(k.name.trim())+'\'s age');if(!b.swim[i])out.push('Tick the swim confirmation for '+(k.name.trim()?esc(k.name.trim()):'child '+(i+1)))});if(e.guard&&!b.guard)out.push('Tick the guardian acknowledgement');const s=sess(b.sid);if(s&&left(s)<b.n)out.push('Only '+left(s)+' places left in this session');const cv=code();if(cv&&!cv.ok)out.push(cv.msg);return out}
+const SWIM='I confirm that my child can swim a minimum of 10 metres unaided, without touching the bottom or sides of the pool.';
+const GUARD='I acknowledge that a parent or responsible guardian must remain on site at all times for the entire duration of the two-hour experience.';
+function vBook(){
+ if(S.last)return vConf();
+ const b=S.b,e=b.exp&&EXP[b.exp],P=price(),pr=problems();
+ const vens=b.exp?S.ven.filter(v=>v.exps.includes(b.exp)):[];
+ const ss=b.v?S.sess.filter(s=>s.exp===b.exp&&s.v===b.v&&open(s)).sort((x,y)=>x.date.localeCompare(y.date)):[];
+ const s=b.sid&&sess(b.sid);const maxN=s?Math.min(left(s),e.per==='group'?10:6):6;
+ return `<div class="who" id="whoEl"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#c6a267"/><path d="M17 7c3 6 4 11 2 16l5 4c-4 1-6 0-7-2-1 2-3 3-7 2l5-4c-2-5-1-10 2-16z" fill="#063c40"/></svg><p><b>Designed for children aged 7–12.</b> Boys and girls are welcome. Every child must be able to swim 10 metres unaided.</p></div>
+ <div class="book"><div>
+ <section class="step" id="expEl"><div class="hd"><i>1</i><h3>Choose your experience</h3></div><div class="exps">${Object.values(EXP).map(x=>`<button class="opt" data-exp="${x.id}" aria-pressed="${b.exp===x.id}"><b>${x.name}</b><small>${x.dur} · up to ${x.cap} children</small><span class="pr">${aud(x.price)} ${x.per==='group'?'per group':'per child'}</span><small>${x.blurb}</small></button>`).join('')}</div></section>
+ ${b.exp?`<section class="step" id="venEl"><div class="hd"><i>2</i><h3>Choose a venue and session</h3></div><div class="chips">${vens.map(v=>`<button class="vbtn sm" data-ven="${v.id}" aria-pressed="${b.v===v.id}">${esc(v.name)}</button>`).join('')}</div>
+ ${b.v?`<p class="vinfo">${esc(ven(b.v).info)}</p><div class="sess" style="margin-top:10px" id="sessEl">${ss.length?ss.map(x=>`<button class="srow" data-sid="${x.id}" aria-pressed="${b.sid===x.id}"><span><b>${fdate(x.date)}</b><small>${x.time}</small></span><span class="left${left(x)<=3?' few':''}">${left(x)} place${left(x)>1?'s':''} left</span></button>`).join(''):'<p class="small">No sessions open here right now.</p>'}</div><p class="small" style="margin-top:6px">Past, sold-out and closed sessions are hidden automatically.</p>`:''}</section>`:''}
+ ${s?`<section class="step" id="kidsEl"><div class="hd"><i>3</i><h3>Who's coming?</h3></div><div class="stepper"><button class="gh" data-n="-1" aria-label="One fewer child" ${b.n<=1?'disabled':''}>−</button><b>${b.n}</b><button class="gh" data-n="1" aria-label="One more child" ${b.n>=maxN?'disabled':''}>+</button><span class="small">${b.n===1?'child':'children'} · ${left(s)} places left</span></div>
+ ${b.kids.map((k,i)=>`<div class="kid"><b>Child ${i+1}</b><div class="row"><label>First name<input id="kn${i}" data-kn="${i}" value="${esc(k.name)}" autocomplete="off"></label><label>Age on the day<select data-ka="${i}"><option value="">Age</option>${[7,8,9,10,11,12].map(a=>`<option ${String(k.age)===String(a)?'selected':''}>${a}</option>`).join('')}</select></label><label>Age group<span class="grp">${k.age?(k.age<=9?'Ages 7–9':'Ages 10–12'):'—'}</span></label></div>
+ <label class="tick req${b.tried&&!b.swim[i]?' miss':''}"><input type="checkbox" data-swim="${i}" ${b.swim[i]?'checked':''}><span>${SWIM}</span></label></div>`).join('')}
+ ${e.guard?`<label class="tick guard${b.tried&&!b.guard?' miss':''}" id="guardEl"><input type="checkbox" data-guard="1" ${b.guard?'checked':''}><span>${GUARD}</span></label>`:''}</section>
+ <section class="step" id="addEl"><div class="hd"><i>4</i><h3>Add something special</h3></div><div class="adds">${ADDS.filter(a=>a.for.includes(b.exp)).map(a=>`<label class="add"><input type="checkbox" data-add="${a.id}" ${b.adds[a.id]?'checked':''}><span><b>${a.name} · ${aud(a.price)}${a.id==='video'?'':' each'}</b><span class="small">${a.sub}</span></span></label>`).join('')}</div><p class="small" style="margin-top:6px">Example products. You choose which extras appear for each experience.</p></section>`:''}
+ </div>
+ <aside class="sum" id="sumEl"><h3>Your booking</h3>${e?`<div class="line"><span>${e.name}${e.per==='group'?'':' × '+b.n}</span><b>${aud(P.exp)}</b></div>`:'<p class="small">Choose an experience to start.</p>'}${s?`<p class="small">${esc(ven(s.v).name)} · ${fdate(s.date)} · ${s.time}</p>`:''}${P.adds?`<div class="line"><span>Extras</span><b>${aud(P.adds)}</b></div>`:''}${P.v?`<div class="line"><span>Gift voucher</span><b>−${aud(P.v)}</b></div>`:''}
+ <label>Referral or gift voucher code<input id="codeIn" data-code="1" value="${esc(b.code)}" placeholder="Try SWIMSCHOOL or GIFT-7Q2M" autocomplete="off"></label>${(()=>{const c=code();return c?`<p class="${c.ok?'codeok':'why'}">${c.msg}</p>`:''})()}
+ <div class="line tot"><span>Total</span><span>${aud(P.tot)}</span></div><p class="small">No automatic discount for more children. Prices in AUD, incl. GST.</p>
+ ${pr.length&&b.tried?`<p class="why">${pr[0]}</p>`:''}<button class="gold" id="payBtn" ${b.exp?'':'disabled'}>Continue to checkout</button>${pr.length&&!b.tried&&b.sid?`<p class="small">${pr.length} thing${pr.length>1?'s':''} to finish before checkout</p>`:''}</aside></div>`}
+function vConf(){const L=S.last,s=sess(L.sid),e=EXP[s.exp];
+ return `<div class="conf"><div class="card popin" id="confEl"><p class="eb">Booking confirmed · ${L.order}</p><div class="big">Thank you, ${esc(L.parent)}</div><p style="margin:8px 0 14px">${e.name} at ${esc(ven(s.v).name)}, ${fdate(s.date)}, ${s.time}.</p>
+ <h4>Each child has their own participant ID</h4>${L.parts.map(p=>{const x=S.parts.find(q=>q.pid===p);return `<div class="pid"><span><b>${esc(x.name)}</b> · age ${x.age} · swim ✓${x.guard?' · guardian ✓':''}</span><code>${x.pid}</code></div>`}).join('')}
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button id="regBtn">Complete registration</button><button class="gh" id="againBtn">Book another</button></div><p class="small" style="margin-top:10px">Registration collects medical details, allergies, emergency contact, the waiver and photo consent, stored securely and never sent to Klaviyo.</p></div>
+ <div class="mail popin" id="mailEl"><div class="mh">To: ${esc(L.email)}<b>You're booked in, ${esc(L.parent)}! ${L.order}</b></div><div class="mt">Mermaid Society</div><div class="mb"><p>${e.name} · ${esc(ven(s.v).name)}<br>${fdate(s.date)}, ${s.time}</p><p><b>Next step:</b> complete each child's registration before the day. It takes about three minutes per child.</p><p class="small">${esc(ven(s.v).info)}</p><p class="small">Sent automatically by Klaviyo, using your own branded template.</p></div></div></div>`}
+
+/* admin */
+function vAdmin(){const sold=S.parts.filter(p=>!p.comp&&!past(sess(p.sid))).length,rev=S.parts.filter(p=>!p.comp).reduce((a,p)=>{const s=sess(p.sid);return a+(EXP[s.exp].per==='group'?0:EXP[s.exp].price)},0),out=S.parts.filter(p=>!p.reg&&!past(sess(p.sid))).length,com=S.aff.reduce((a,x)=>a+x.com,0);
+ const sel=sess(S.sel),list=[...S.sess].sort((a,b)=>a.date.localeCompare(b.date));
+ const ps=S.parts.filter(p=>p.sid===S.sel);
+ const f=S.form,fe=EXP[f.exp];
+ const g1=s=>S.parts.filter(p=>p.sid===s.id&&!p.comp&&p.grp==='7–9').length,g2=s=>S.parts.filter(p=>p.sid===s.id&&!p.comp&&p.grp==='10–12').length,gc=s=>S.parts.filter(p=>p.sid===s.id&&p.comp).length;
+ const st=s=>past(s)?'<span class="chip c-grey">Past · hidden</span>':s.closed?'<span class="chip c-grey">Closed</span>':left(s)<=0?'<span class="chip c-red">Sold out · hidden</span>':'<span class="chip c-ok">Open</span>';
+ return `<div class="kpis"><div class="kpi hot"><b>${sold}</b><span>Places sold for upcoming sessions</span></div><div class="kpi"><b>${aud(rev)}</b><span>Experience revenue</span></div><div class="kpi"><b>${out}</b><span>Registrations outstanding</span></div><div class="kpi"><b>${aud(com)}</b><span>Affiliate commission owed</span></div></div>
+ <div class="card" id="sessTbl"><h3>Sessions</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Experience</th><th>Venue</th><th>Booked</th><th class="n">Left</th><th>Status</th><th>Actions</th></tr></thead><tbody>${list.map(s=>`<tr class="${s.id===S.sel?'sel':''}"><td><b>${fdate(s.date)}</b><br><span class="small">${s.time}</span></td><td>${EXP[s.exp].name}</td><td>${esc(ven(s.v).name)}</td><td><div class="cap" title="${taken(s)} of ${s.cap}"><i class="g1" style="width:${g1(s)/s.cap*100}%"></i><i class="g2" style="width:${g2(s)/s.cap*100}%"></i><i class="gc" style="width:${gc(s)/s.cap*100}%"></i></div><span class="small">${taken(s)} / ${s.cap}</span></td><td class="n"><b>${Math.max(0,left(s))}</b></td><td>${st(s)}</td><td><div class="acts"><button class="gh sm" data-reg="${s.id}">Register</button>${!past(s)?`<button class="gh sm" data-comp="${s.id}" ${left(s)<=0?'disabled':''}>+ Free place</button><button class="gh sm" data-close="${s.id}">${s.closed?'Reopen':'Close'}</button><button class="gh sm" data-dup="${s.id}">Duplicate</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>
+ <div class="legend"><span><i class="g1"></i>Ages 7–9</span><span><i class="g2"></i>Ages 10–12</span><span><i class="gc"></i>Complimentary</span><span>All age groups share one pool of places per session.</span></div></div>
+ <div class="adm"><div class="card" id="regEl"><h3>Register · ${EXP[sel.exp].name}, ${esc(ven(sel.v).name)}, ${fdate(sel.date)}</h3><div class="scroll"><table><thead><tr><th>ID</th><th>Child</th><th>Age</th><th>Swim</th>${EXP[sel.exp].guard?'<th>Guardian</th>':''}<th>Registration</th><th>Photos</th><th>Parent</th><th>Check-in</th></tr></thead><tbody>${ps.length?ps.map(p=>`<tr><td><span class="small">${p.pid}</span></td><td><b>${esc(p.name)}</b>${p.comp?`<br><span class="small">Free: ${esc(p.why)}</span>`:''}</td><td>${p.age}</td><td class="${p.swim?'yes':'no'}">${p.swim?'✓':'✗'}</td>${EXP[sel.exp].guard?`<td class="${p.guard?'yes':'no'}">${p.guard?'✓':'✗'}</td>`:''}<td>${p.reg?'<span class="chip c-ok">Complete</span>':'<span class="chip c-gold">Outstanding</span>'}</td><td>${p.photo}</td><td>${esc(p.parent)}<br><span class="small">04•• ••• ${String(100+p.age*37).slice(-3)}</span></td><td><input type="checkbox" data-in="${p.pid}" ${p.in?'checked':''} aria-label="Checked in"></td></tr>`).join(''):'<tr><td colspan="9" class="small">No bookings yet.</td></tr>'}</tbody></table></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="sm" id="csvBtn">Download register (CSV)</button><button class="gh sm" id="remBtn" ${ps.some(p=>!p.reg)?'':'disabled'}>Send registration reminders</button></div><p class="small" style="margin-top:8px">Medical details and allergies show to authorised staff only, on the secure register. Staff can be limited to their own session.</p></div>
+ <div style="display:grid;gap:18px"><div class="card" id="addSess"><h3>Add a session</h3><div class="form"><label>Experience<select id="fexp">${Object.values(EXP).map(x=>`<option value="${x.id}" ${f.exp===x.id?'selected':''}>${x.name}</option>`).join('')}</select></label>
+ <label>Venue<select id="fven">${S.ven.map(v=>`<option value="${v.id}" ${f.v===v.id&&!S.newVen?'selected':''}>${esc(v.name)}</option>`).join('')}<option value="_new" ${S.newVen?'selected':''}>+ New venue…</option></select></label>${S.newVen?`<label>New venue name<input id="fvname" value="${esc(f.vname)}" placeholder="e.g. Mosman Pool"></label>`:''}
+ <div class="two"><label>Date<input type="date" id="fdate" value="${f.date}" min="${TODAY}"></label><label>Capacity (max ${fe.cap})<input type="number" id="fcap" min="1" max="${fe.cap}" value="${f.cap}"></label></div><label>Time<input id="ftime" value="${esc(f.time)}"></label>${S.adminErr?`<p class="err">${S.adminErr}</p>`:''}<button id="addBtn">Add session</button><p class="small">It appears on the booking page straight away.</p></div></div>
+ <div class="card" id="raceEl"><h3>Overbooking test</h3><p class="small">Two parents pay for the last place at Greystanes at the same moment.</p>${(()=>{const g=sess('s1');return S.race?`<div class="race">${S.race.map(r=>`<div class="popin"><span>${r[0]}</span>${r[1]}</div>`).join('')}</div>`:`<button class="gold sm" id="raceBtn" style="margin-top:10px" ${left(g)===1?'':'disabled'}>Run the test</button>${left(g)!==1?'<p class="small" style="margin-top:6px">Greystanes needs exactly 1 place left for this test.</p>':''}`})()}</div></div></div>`}
+
+/* klaviyo and affiliates */
+function vData(){
+ return `<div class="safe" id="safeEl"><b>What Klaviyo never receives:</b> children's names, ages, medical details, allergies, waivers or photo consent. Those stay in the secure registration store. Klaviyo gets the booking reference, experience, venue, date and how many children.</div>
+ <div class="k2"><div class="card" id="evEl"><h3>Klaviyo events</h3><div class="feed">${S.events.slice(0,8).map(e=>`<div class="ev${e.fresh?' popin':''}"><div class="eh"><span class="chip c-gold">${esc(e.name)}</span><span class="small">${esc(e.email)} · ${e.t}</span></div><pre>${esc(JSON.stringify(e.props,null,2))}</pre></div>`).join('')}</div><p class="small" style="margin-top:10px">Marketing emails go only to parents who ticked the marketing box at checkout. Booking emails go to everyone.</p></div>
+ <div style="display:grid;gap:18px"><div class="card" id="affEl"><h3>Affiliates <span class="small" style="font-family:Montserrat">20% on experiences only</span></h3><div class="scroll"><table><thead><tr><th>Partner</th><th>Code</th><th class="n">Bookings</th><th class="n">Commission</th><th>Status</th></tr></thead><tbody>${S.aff.map(a=>`<tr><td><b>${esc(a.name)}</b><br><span class="small">${a.type}</span></td><td>${a.code}</td><td class="n">${a.book}</td><td class="n">${aud(a.com)}</td><td><span class="chip ${a.status==='Approved'?'c-ok':'c-gold'}">${a.status}</span></td></tr>`).join('')}</tbody></table></div><p class="small" style="margin-top:8px">Each partner gets a link like mermaidsociety.com.au/?ref=swimschool and a QR code. No commission on extras, photos or video. A place paid with a gift voucher earns no second commission.</p></div>
+ <div class="card"><h3>Gift vouchers</h3><table><thead><tr><th>Code</th><th>For</th><th class="n">Value</th><th>Status</th></tr></thead><tbody>${S.vou.map(v=>`<tr><td><b>${v.code}</b><br><span class="small">${v.by}</span></td><td>${EXP[v.type].name}</td><td class="n">${aud(v.value)}</td><td><span class="chip ${v.status==='Unused'?'c-gold':'c-grey'}">${v.status}</span></td></tr>`).join('')}</tbody></table><p class="small" style="margin-top:8px">A voucher doesn't hold a place until a session is chosen.</p></div></div></div>`}
+
+const VIEWS=[['book','Parent booking'],['admin','Owner dashboard'],['data','Klaviyo and affiliates']];
+function render(){
+ $('tabs').innerHTML=VIEWS.map(([v,t])=>`<button data-view="${v}" ${S.view===v?'aria-current="page"':''}>${t}</button>`).join('');
+ const ae=document.activeElement,fid=ae&&ae.id&&ae.tagName==='INPUT'&&ae.type!=='checkbox'&&$('view').contains(ae)?ae.id:null,pos=fid&&ae.type==='text'?ae.selectionStart:null;
+ $('view').innerHTML=S.view==='book'?vBook():S.view==='admin'?vAdmin():vData();
+ if(fid){const e=$(fid);if(e){e.focus({preventScroll:true});if(pos!=null)try{e.setSelectionRange(pos,pos)}catch(_){}}}
+ S.events.forEach(e=>e.fresh=false);
+ if(T.on)spot();
+}
+function setN(n){const b=S.b;n=Math.max(1,n);while(b.kids.length<n){b.kids.push({name:'',age:''});b.swim.push(false)}b.kids.length=n;b.swim.length=n;b.n=n}
+function place(){const b=S.b,s=sess(b.sid),e=EXP[b.exp];
+ if(left(s)<b.n){S.b.tried=true;toast('Sorry, that session just filled. Nothing was charged.');render();return false}
+ const order='#'+(++S.orders),P=price(),c=code();const pids=[];
+ b.kids.forEach((k,i)=>{const age=+k.age,pid='MS-'+order.slice(1)+'-'+(i+1);pids.push(pid);S.parts.push({pid,sid:s.id,name:k.name.trim(),age,grp:age<=9?'7–9':'10–12',swim:true,guard:e.guard,reg:false,waiver:false,photo:'—',order,parent:'Sarah K.',comp:false,in:false})});
+ let note='';
+ if(c&&c.kind==='a'){const paid=P.exp-P.v;const com=Math.round(paid*.2*100)/100;c.a.book++;c.a.rev+=paid;c.a.com+=com;note=', affiliate '+c.a.code}
+ if(c&&c.kind==='v'&&c.ok){c.v.status='Redeemed'}
+ evt(b.exp==='ac'?'Academy Booking Confirmed':'Booking Confirmed','sarah.k@example.com',{booking_ref:order,experience:e.name,venue:ven(s.v).name,date:s.date,time:s.time,children:b.n,extras:Object.keys(b.adds).filter(k=>b.adds[k]).length});
+ evt('Registration Outstanding','sarah.k@example.com',{booking_ref:order,outstanding:b.n,registration_link:'https://mermaidsociety.com.au/register/'+order.slice(1)});
+ S.last={order,sid:s.id,parts:pids,parent:'Sarah',email:'sarah.k@example.com'};S.sel=s.id;
+ toast('Order '+order+' paid. '+b.n+' place'+(b.n>1?'s':'')+' taken from '+ven(s.v).name+note);
+ return true}
+function checkout(){const pr=problems();if(pr.length){S.b.tried=true;render();const m=document.querySelector('.miss')||$('sumEl');if(m)m.scrollIntoView({block:'center',behavior:'smooth'});return}
+ const b=S.b,e=EXP[b.exp],s=sess(b.sid),P=price();
+ $('mcard').innerHTML=`<p class="shop"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M13 4h-2a3 3 0 00-6 0H3L2 17h12zM8 2a2 2 0 012 2H6a2 2 0 012-2z" fill="#5c6ac4"/></svg>Shopify checkout · simulated</p><h2>Pay ${aud(P.tot)}</h2><p class="small">${e.name}, ${esc(ven(s.v).name)}, ${fdate(s.date)} · ${b.n} ${b.n>1?'children':'child'}</p><label>Email<input value="sarah.k@example.com" readonly></label><label class="tick"><input type="checkbox" id="mkt"><span>Email me news and offers from Mermaid Society (optional)</span></label><p class="small">Pay with card, Apple Pay or Google Pay through Shopify Payments. Nothing is charged in this demo.</p><div style="display:flex;gap:8px"><button class="gold" id="paynow">Pay now</button><button class="gh" id="mclose">Back</button></div>`;
+ $('modal').hidden=false;$('paynow').focus()}
+function regForm(){const L=S.last;$('mcard').innerHTML=`<p class="eb">Secure registration · ${L.order}</p><h2>About ${esc(S.parts.find(p=>p.pid===L.parts[0]).name)}</h2><label>Medical conditions<input value="None" id="r1"></label><label>Allergies<input value="Peanuts" id="r2"></label><label>Emergency contact<input value="Dan K. · 04•• ••• 553" id="r3"></label><label class="tick"><input type="checkbox" id="rw" checked><span>I accept the participation waiver</span></label><label>Photo and video consent<select id="rp"><option>Yes</option><option>No</option></select></label><p class="small">Stored in the secure registration store with access controls. Not sent to Klaviyo.</p><div style="display:flex;gap:8px"><button id="regSave">Save registration</button><button class="gh" id="mclose">Close</button></div>`;$('modal').hidden=false}
+function act(el){const d=el.dataset,b=S.b;
+ if(d.view){S.view=d.view;render();scrollTo(0,0);return}
+ if(d.exp){b.exp=d.exp;b.v=null;b.sid=null;b.adds={};b.guard=false;b.tried=false;const vs=S.ven.filter(v=>v.exps.includes(d.exp));if(vs.length===1)b.v=vs[0].id;b.kids=[{name:'',age:''}];b.swim=[false];b.n=1;render();return}
+ if(d.ven){b.v=d.ven;b.sid=null;render();return}
+ if(d.sid){b.sid=d.sid;const s=sess(d.sid);if(b.n>left(s))setN(left(s));render();return}
+ if(d.n){setN(b.n+ +d.n);render();return}
+ if(d.reg){S.sel=d.reg;render();const r=$('regEl');if(r)r.scrollIntoView({block:'start',behavior:'smooth'});return}
+ if(d.comp){const s=sess(d.comp);if(left(s)>0){S.parts.push({pid:'MS-COMP-'+(S.parts.length+1),sid:s.id,name:'Guest (complimentary)',age:9,grp:'7–9',swim:true,guard:EXP[s.exp].guard,reg:false,waiver:false,photo:'—',order:'Admin',parent:'Added by owner',comp:true,why:'Partner trial',in:false});S.sel=s.id;toast('Free place added at '+ven(s.v).name+'. It counts towards capacity.')}render();return}
+ if(d.close){const s=sess(d.close);s.closed=!s.closed;toast(ven(s.v).name+' '+fdate(s.date)+(s.closed?' closed to new bookings':' reopened'));render();return}
+ if(d.dup){const s=sess(d.dup),[y,m,dd]=s.date.split('-').map(Number),t=new Date(y,m-1,dd+7);const nd=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');const n={...s,id:'s'+(S.sess.length+10),date:nd,closed:false};S.sess.push(n);toast('Duplicated to '+fdate(nd));render();return}
+}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-view],[data-exp],[data-ven],[data-sid],[data-n],[data-reg],[data-comp],[data-close],[data-dup]');if(el){act(el);return}
+ const id=e.target.id;
+ if(id==='payBtn')checkout();
+ if(id==='mclose'||e.target===$('modal'))$('modal').hidden=true;
+ if(id==='paynow'){const mk=$('mkt').checked;$('modal').hidden=true;if(place()){if(mk)evt('Subscribed to Email Marketing','sarah.k@example.com',{source:'Checkout',consent:'Explicit opt-in'});S.b={exp:null,v:null,sid:null,n:1,kids:[{name:'',age:''}],swim:[false],guard:false,adds:{},code:'',tried:false};render();scrollTo(0,0)}}
+ if(id==='regBtn')regForm();
+ if(id==='regSave'){const L=S.last,p=S.parts.find(x=>x.pid===L.parts[0]);p.reg=true;p.waiver=true;p.photo=$('rp').value;$('modal').hidden=true;evt('Registration Completed','sarah.k@example.com',{booking_ref:L.order,completed:L.parts.filter(x=>S.parts.find(q=>q.pid===x).reg).length,outstanding:L.parts.filter(x=>!S.parts.find(q=>q.pid===x).reg).length});toast('Registration saved securely. Klaviyo told only that one is complete.');render()}
+ if(id==='againBtn'){S.last=null;render();scrollTo(0,0)}
+ if(id==='csvBtn'){const s=sess(S.sel),rows=[['Participant ID','Child','Age','Age group','Swim confirmed','Guardian ack','Registration','Waiver','Photo consent','Parent','Order','Checked in']].concat(S.parts.filter(p=>p.sid===s.id).map(p=>[p.pid,p.name,p.age,p.grp,p.swim?'Yes':'No',p.guard?'Yes':'n/a',p.reg?'Complete':'Outstanding',p.waiver?'Signed':'Outstanding',p.photo,p.parent,p.order,p.in?'Yes':'No']));const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='register-'+ven(s.v).name.replace(/\s+/g,'-').toLowerCase()+'-'+s.date+'.csv';document.body.appendChild(a);a.click();a.remove();toast('Register downloaded')}
+ if(id==='remBtn'){const s=sess(S.sel),os=[...new Set(S.parts.filter(p=>p.sid===s.id&&!p.reg).map(p=>p.order))];os.forEach(o=>evt('Registration Outstanding','parent@example.com',{booking_ref:o,reminder:true,venue:ven(s.v).name,date:s.date}));toast(os.length+' reminder'+(os.length>1?'s':'')+' sent through Klaviyo');render()}
+ if(id==='addBtn'){const f=S.form,e=EXP[f.exp];S.adminErr='';let vid=f.v;if(S.newVen){if(!f.vname.trim()){S.adminErr='Give the new venue a name.';render();return}vid='v'+S.ven.length;S.ven.push({id:vid,name:f.vname.trim(),info:'Venue details and arrival instructions go here.',exps:['om','ac','pg']});S.newVen=false;f.v=vid;f.vname=''}else{const v=ven(vid);if(!v.exps.includes(f.exp))v.exps.push(f.exp)}
+  if(!f.date||f.date<TODAY){S.adminErr='Choose a date from today onwards.';render();return}if(!(f.cap>=1&&f.cap<=e.cap)){S.adminErr=e.name+' sessions can have at most '+e.cap+' children.';render();return}
+  const id2='s'+(S.sess.length+10);S.sess.push({id:id2,exp:f.exp,v:vid,date:f.date,time:f.time||'9:00am–5:00pm',cap:+f.cap,closed:false});S.sel=id2;toast('Session added. Parents can book it now.');render()}
+ if(id==='raceBtn')race();
+});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset,b=S.b;
+ if(d.ka!=null){b.kids[+d.ka].age=t.value?+t.value:'';render()}
+ if(d.swim!=null){b.swim[+d.swim]=t.checked;render()}
+ if(d.guard){b.guard=t.checked;render()}
+ if(d.add){b.adds[d.add]=t.checked;render()}
+ if(d.in){const p=S.parts.find(x=>x.pid===d.in);p.in=t.checked;if(t.checked){const s=sess(p.sid);evt('Workshop Attended','parent@example.com',{booking_ref:p.order,experience:EXP[s.exp].name,venue:ven(s.v).name,date:s.date})}}
+ if(t.id==='fexp'){S.form.exp=t.value;S.form.cap=Math.min(S.form.cap,EXP[t.value].cap);if(t.value!=='ac'&&S.form.time==='9:00am–5:00pm')S.form.time='10:00am–12:00pm';render()}
+ if(t.id==='fven'){if(t.value==='_new')S.newVen=true;else{S.newVen=false;S.form.v=t.value}render()}
+ if(t.id==='fdate')S.form.date=t.value;
+ if(t.id==='fcap')S.form.cap=+t.value;
+});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(d.kn!=null){S.b.kids[+d.kn].name=t.value}
+ if(d.code){S.b.code=t.value;render()}
+ if(t.id==='ftime')S.form.time=t.value;
+ if(t.id==='fvname')S.form.vname=t.value;
+ if(t.id==='fcap')S.form.cap=+t.value;
+});
+document.addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.kn!=null)setTimeout(()=>{if(!document.activeElement||document.activeElement.dataset.kn==null)render()},0)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('modal').hidden)$('modal').hidden=true;else if(T.on)tourEnd();else if(!$('welcome').hidden)$('welcome').hidden=true}});
+function race(){const g=sess('s1');S.race=[['Parent A taps Pay · 10:42:07.120','<span class="chip c-gold">Checking places…</span>'],['Parent B taps Pay · 10:42:07.180','<span class="chip c-gold">Checking places…</span>']];render();
+ setTimeout(()=>{S.parts.push({pid:'MS-'+(++S.orders)+'-1',sid:'s1',name:'Isla T.',age:10,grp:'10–12',swim:true,guard:false,reg:false,waiver:false,photo:'—',order:'#'+S.orders,parent:'Parent A',comp:false,in:false});evt('Academy Booking Confirmed','parent.a@example.com',{booking_ref:'#'+S.orders,experience:'Summer Mermaid Academy',venue:'Greystanes',date:g.date,children:1});
+  S.race=[['Parent A · last place','<span class="chip c-ok">Booked ✓</span>'],['Parent B · same place','<span class="chip c-red">Not charged · shown other dates</span>'],['Greystanes, 5 Jan','<span class="chip c-red">20 / 20 · hidden from booking page</span>']];render()},1100)}
+
+/* tour */
+const T={on:false,i:0};
+const CAL='https://calendly.com/tarun-parashar-alicorninfotech/30min';
+const steps=[
+ {h:'Parents see who it\'s for, first',p:'Ages 7–12, boys and girls welcome, and the 10-metre swim rule show before anything else. Here a parent picks Ocean Magic.',el:'whoEl',go:()=>{S.view='book';S.last=null;S.b={exp:null,v:null,sid:null,n:1,kids:[{name:'',age:''}],swim:[false],guard:false,adds:{},code:'',tried:false};render();setTimeout(()=>{const b=document.querySelector('[data-exp="om"]');if(b)act(b)},700)}},
+ {h:'Only sessions they can book',p:'Jervis Bay has a 1pm session on 9 January, but it is sold out, so it is hidden. Places left are shown on each session.',el:'venEl',go:()=>{S.view='book';if(S.b.exp!=='om')act(document.querySelector('[data-exp="om"]')||{dataset:{exp:'om'}});render();setTimeout(()=>{const s=document.querySelector('[data-sid="s4"]');if(s)act(s)},800)}},
+ {h:'Every child confirms separately',p:'Two children, each with their own swim confirmation, plus the guardian rule because this is Ocean Magic. Checkout stays blocked until every box is ticked.',el:'kidsEl',go:()=>{const b=S.b;if(!b.sid){b.exp='om';b.v='jb';b.sid='s4'}setN(2);b.kids=[{name:'Mia',age:8},{name:'Leo',age:11}];b.swim=[false,false];b.guard=false;b.tried=true;render()}},
+ {h:'Boxes ticked, extras added',p:'The parent ticks each confirmation and adds a photography package. Nothing is pre-ticked: every confirmation is an active choice, saved on the order.',el:'kidsEl',go:()=>{const b=S.b;b.swim=[true,true];b.guard=true;b.adds={photo:true};b.tried=false;render()}},
+ {h:'Paid, with an ID for every child',p:'Checkout runs through Shopify Payments. Each child gets a participant ID, and the confirmation email asks for the full registration.',el:'confEl',go:()=>{S.view='book';if(!S.last){if(!problems().length&&place())S.b={exp:null,v:null,sid:null,n:1,kids:[{name:'',age:''}],swim:[false],guard:false,adds:{},code:'',tried:false}}render()}},
+ {h:'You see it straight away',p:'The register for that session: each child, the swim and guardian confirmations, registration status and check-in. Download it as a spreadsheet for the team on the day.',el:'regEl',go:()=>{S.view='admin';S.sel=S.last?S.last.sid:'s4';render()}},
+ {h:'No overbooking, ever',p:'Two parents pay for the last place at Greystanes at the same moment. One gets it; the other isn\'t charged and sees other dates.',el:'raceEl',go:()=>{S.view='admin';render();setTimeout(()=>{if(!S.race&&left(sess('s1'))===1)race()},900)}},
+ {h:'Klaviyo gets the booking, not the child',p:'Booking events carry the reference, experience, venue and date, never children\'s names or medical details. Affiliates earn 20% on experiences only.',el:'evEl',go:()=>{S.view='data';render()}}];
+function spot(){document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));const el=$(steps[T.i].el);if(el)el.classList.add('spot')}
+function tourGo(i){T.i=i;const st=steps[i];st.go();$('tst').textContent='Step '+(i+1)+' of '+steps.length;$('th').textContent=st.h;$('tp').textContent=st.p;$('tbar').style.width=((i+1)/steps.length*100)+'%';
+ $('tctl').innerHTML=`<div class="ctl"><button class="gh sm" id="tb" ${i?'':'disabled'}>Back</button><button class="gold sm" id="tn">${i===steps.length-1?'Finish':'Next'}</button></div>`;
+ setTimeout(()=>{spot();const el=$(st.el);if(el)el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},i===4?50:950)}
+function tourFinish(){document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));$('tst').textContent='Tour complete';$('th').textContent='That\'s your booking system';$('tp').textContent='Bookings are built on days 1–2 and handed over on day 3; everything else is live by day 7. Explore freely, or let\'s talk it through.';$('tbar').style.width='100%';$('tctl').innerHTML=`<a class="cta" href="${CAL}">Book a 30-minute call</a><div class="ctl"><button class="gh sm" id="texp" style="flex:1">Explore on my own</button><button class="gh sm" id="trep" style="flex:1">↺ Replay</button></div>`}
+function tourStart(){S=fresh();T.on=true;$('welcome').hidden=true;$('tour').classList.add('on');tourGo(0)}
+function tourEnd(){T.on=false;$('tour').classList.remove('on');document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'))}
+$('tour').addEventListener('click',e=>{const id=e.target.id;if(id==='tn'){if(T.i<steps.length-1)tourGo(T.i+1);else tourFinish()}if(id==='tb'&&T.i>0)tourGo(T.i-1);if(id==='tx'||id==='texp')tourEnd();if(id==='trep')tourStart()});
+$('tourbtn').addEventListener('click',tourStart);
+$('wtour').addEventListener('click',tourStart);
+$('wexp').addEventListener('click',()=>{$('welcome').hidden=true});
+S=fresh();render();$('wtour').focus();
+}
+</script>
+</body>
+</html>
